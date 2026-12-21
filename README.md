@@ -1,18 +1,18 @@
-# Cross-Platform Turn-Based RPG — Godot 4 M2b 2.5D 視聽垂直切片 (v0.2.5)
+# Cross-Platform Turn-Based RPG — Godot 4 M4 Beta (v0.4.0)
 
-本專案為 PC（Windows）與手機（Android）跨平台 5v5 回合制 RPG 的 **M2b 完整垂直切片**，在 M1（核心戰鬥/存檔）與 M2（召喚獸洗煉/打書/合寵）的基礎上，全面升級為 **2.5D 國風場景 + 可行走遮罩 + `CharacterRig` 10 態幀動畫狀態機 + 斜 45 度 5v5 戰鬥演出 + 飄字物件池 + 跨平台音效管線**。
+本專案為 PC（Windows）與手機（Android）跨平台 5v5 2.5D 回合制 RPG 的 **M4 Beta 拋光完整版（v0.4.0）**，整合三層解耦核心引擎、召喚獸養成（洗煉／打書／合寵）、主角 5 屬性加點與 6 部位裝備打造、三張 2.5D 國風地圖與主線／日常任務、多難度 Boss 關卡、2.5D 技能粒子特效與 Hit-Stop、行動條順序預覽及戰鬥道具系統。
 
-## M2b 新增核心模組
+## M4 Beta 新增拋光項目
 
-- **2.5D 場景與可行走遮罩**：`assets/art/maps/map_changan_outskirts_bg.png` + `_mask.png` 與 `map_battle_arena_bg.png`，搭配 `AssetLoader.is_world_point_walkable()` 實作軸向分離平滑滑牆避障（荷塘、涼亭、石柱皆有真實碰撞與 `Y-Sort` 遮擋）。
-- **`CharacterRig` 幀動畫狀態機 (`src/presentation/components/character_rig.gd`)**：統一 **Bottom-Center（腳底中心）錨點**，支援 `Idle / Move / BattleIdle / DashForward / Attack / Cast / Hit / Defend / Die / Victory` 10 態與 `on_hit_point` / `on_action_complete` 關鍵幀事件，隨 1x/2x/3x 倍速縮放。
-- **斜 45 度 5v5 戰鬥演出與 `FloatingTextPool`**：物理技能自動突進斬擊並於 `on_hit_point` 觸發受擊、鏡頭微震、音效與 24 槽預分配飄字物件池（零執行期 GC 分配）。
-- **跨平台音效管線 (`src/adapters/audio_player.gd`)**：1 軌無縫循環 BGM（優先載入 `.ogg`，自動降級 `.wav`）+ 8 軌 SFX 物件池；本機音量與靜音設定獨立儲存於 `user://settings.cfg`，與遊戲存檔 `save_01.dat` 完全分離。
-- **換圖不改代碼規範**：日後只需依全小寫 `snake_case` 覆蓋 `assets/art/maps/`、`assets/art/characters/char_<id>_<state>.png`、`assets/art/pets/pet_<id>_<state>.png` 或放入 `.ogg` 音樂至 `assets/audio/bgm/` 即可直接替換為正式美術與音樂。
-- **三階段 CI 無頭測試**：GitHub Actions 依序執行 `run_m1_tests.gd` -> `run_m2_tests.gd` -> `run_m2b_tests.gd` 全綠後自動打包 Windows `.exe` 與 Android `.apk`（`version/code=3`）。
+- **2.5D 技能特效粒子池 (`src/presentation/components/vfx_pool.gd`)**：18 槽預分配物件池（零執行期 GC），支援 `slash / crit / magic / heal / seal / item / buff` 七種視覺特效。
+- **Hit-Stop 打擊停頓與轉場淡入淡出**：`CharacterRig.apply_hit_stop()` 於物理與暴擊命中瞬間凍結演出並搭配舞台微震（隨 1x/2x/3x 倍速縮放且確保不卡死）；進出戰鬥具備平滑轉場遮罩。
+- **行動條／出手順序預覽**：戰鬥頂部即時顯示本回合 10 名單位的確定性出手順序、陣營標記（`[我]` / `[敵]` / `[王]`）、速度值與當前行動高亮。
+- **戰鬥中道具系統（金創藥／歸元丹）**：戰鬥指令列新增「道具」選擇器，恢復 `max(350, 30% HP)` 或 `max(180, 35% MP)`，**不受封印阻擋**作為戰術反制手段，戰後精準扣減存檔庫存並原子存檔。
+- **200 場全難度壓測與六階段 CI**：GitHub Actions 依序跑完 `run_m1` -> `run_m2` -> `run_m2b` -> `run_m3` -> `run_m3b` -> `run_m4`（含 4 關卡 × 50 場 = 200 場壓測），並支援**自動偵測 GitHub Secrets 切換 Android Release 正式簽名或 Debug 測試包**。
+- **發版驗收文件**：詳見根目錄 `RELEASE_CHECKLIST.md`。
 
-## 4 步取得 Windows `.exe` 與 Android `.apk`
+## 雲端打包與發版步驟（v0.4.0）
 
-1. 解壓 `turn_based_rpg_m2b_godot4.zip`，將 `turn_based_rpg_m2b/` 內的**全部檔案（含 `.github/workflows/build.yml` 與 `.gitignore`）**覆蓋推送到倉庫 `main` 分支。
-2. 進入 GitHub 倉庫 **Actions** 分頁，等待 `Headless Core Verification`（M1 + M2 + M2b 測試全綠）-> `Windows (.exe)` 與 `Android Debug (.apk)` 建置完成。
-3. 至該次執行頁面底部的 **Artifacts** 下載 `windows-exe` 與 `android-apk`；推送 `v0.2.5` 標籤時會自動發布至 **Releases**。
+1. 解壓 `turn_based_rpg_m4_godot4.zip`，將 `turn_based_rpg_m4/` 內的**全部檔案（含 `.github/workflows/build.yml` 與 `.gitignore`）**覆蓋推送至 GitHub 倉庫 `main` 分支。
+2. 進入 **Actions** 分頁，等待 6 套無頭測試（含 200 場壓測）與 Windows `.exe` / Android `.apk`（`version/code=6`）全綠完成。
+3. 至頁面底部 **Artifacts** 下載安裝檔，或推送 `v0.4.0` 標籤自動發布至 **Releases**。

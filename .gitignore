@@ -1,0 +1,26 @@
+# Godot 4 本地快取與匯出私密憑證（絕不可入庫）
+.godot/
+.godot/export_credentials.cfg
+*.translation
+
+# 建置與打包輸出目錄
+build/
+dist/
+release_assets/
+
+# Android / Windows 簽名金鑰與環境變數（嚴禁明文提交）
+*.keystore
+*.jks
+*.p12
+*.pfx
+.env
+.env.*
+
+# 系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+.vscode/
+.idea/
