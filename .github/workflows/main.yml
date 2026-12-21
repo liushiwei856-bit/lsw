@@ -1,0 +1,196 @@
+# Godot 4 本地快取與匯出私密憑證（絕不可入庫）
+.godot/
+.godot/export_credentials.cfg
+*.translation
+
+# 建置與打包輸出目錄
+build/
+dist/
+release_assets/
+
+# Android / Windows 簽名金鑰與環境變數（嚴禁明文提交）
+*.keystore
+*.jks
+*.p12
+*.pfx
+.env
+.env.*
+
+# 系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+.vscode/
+.idea/
+
+[preset.0]
+
+name="Windows Desktop"
+platform="Windows Desktop"
+runnable=true
+advanced_options=false
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.json"
+exclude_filter="tests/*"
+export_path="build/windows/turn_based_rpg.exe"
+patches=PackedStringArray()
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+
+[preset.0.options]
+
+custom_template/debug=""
+custom_template/release=""
+debug/export_console_wrapper=1
+binary_format/embed_pck=true
+texture_format/s3tc_bptc=true
+texture_format/etc2_astc=false
+binary_format/architecture="x86_64"
+codesign/enable=false
+application/modify_resources=false
+application/file_version="0.2.0.0"
+application/product_version="0.2.0.0"
+application/company_name="Studio"
+application/product_name="TurnBasedRpgM2"
+application/file_description="Cross-Platform Turn-Based RPG M2 Vertical Slice"
+
+[preset.1]
+
+name="Android"
+platform="Android"
+runnable=true
+advanced_options=false
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter="*.json"
+exclude_filter="tests/*"
+export_path="build/android/turn_based_rpg.apk"
+patches=PackedStringArray()
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+
+[preset.1.options]
+
+custom_template/debug=""
+custom_template/release=""
+gradle_build/use_gradle_build=false
+gradle_build/export_format=0
+gradle_build/min_sdk="24"
+gradle_build/target_sdk="35"
+architectures/armeabi-v7a=false
+architectures/arm64-v8a=true
+architectures/x86=false
+architectures/x86_64=false
+version/code=2
+version/name="0.2.0"
+package/unique_name="com.studio.turn_based_rpg"
+package/name="TurnBasedRpgM2"
+package/signed=true
+screen/immersive_mode=true
+screen/support_small=true
+screen/support_normal=true
+screen/support_large=true
+screen/support_xlarge=true
+xr_features/xr_mode=0
+
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#1e2436"/>
+  <rect x="10" y="10" width="108" height="108" rx="18" fill="none" stroke="#d9a441" stroke-width="4"/>
+  <polygon points="64,22 96,54 64,106 32,54" fill="#3a6ea5" stroke="#f0c975" stroke-width="4"/>
+  <circle cx="64" cy="58" r="14" fill="#f0c975"/>
+</svg>
+
+; Engine configuration file.
+; Locked to Godot 4.7.x (match barichello/godot-ci:4.7.2)
+
+config_version=5
+
+[application]
+
+config/name="TurnBasedRpgM2"
+config/version="0.2.0"
+run/main_scene="res://src/presentation/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input]
+
+move_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":119,"location":0,"echo":false,"script":null), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194320,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+move_down={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":115,"location":0,"echo":false,"script":null), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194322,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194319,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194321,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+confirm_interact={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null), Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194309,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+cancel_back={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
+}
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+
+# Cross-Platform Turn-Based RPG — Godot 4 M2 垂直切片
+
+本專案為 PC（Windows）與手機（Android）跨平台 5v5 回合制 RPG 的 **M2 垂直切片（v0.2.0）**，在 M1 核心原型上完整串接**召喚獸養成系統（金柳露洗煉、打書覆蓋、雙寵合寵）**與動態戰鬥面板，並透過 GitHub Actions 雲端自動跑完 M1 + M2 無頭測試後打包 Windows `.exe` 與 Android `.apk`。
+
+## M2 新增核心功能
+
+- **數據驅動召喚獸表 (`assets/data/pets.json`)**：4 種召喚獸種族（赤焰靈獸、雷翼天鷹、玄龜靈盾、幽冥鬼將）、10 項被動/綁定天賦、8 種獸訣與完整洗煉/打書/合寵規則參數，啟動自動執行跨表外鍵驗證。
+- **純邏輯養成引擎 (`src/core/pet_cultivation_system.gd` & `pet_stat_calculator.gd`)**：
+  - **金柳露洗煉**：刷新 5 項資質、成長率與技能池，內建 **10 抽漸進珍品保底（Pity System）**。
+  - **打書覆蓋**：嚴格區分「綁定技 (`bound_skills`)」與「可覆蓋技 (`skills`)」，綁定技 100% 免疫覆蓋；支援低格位頂書開格與重複技能攔截。
+  - **雙寵合寵**：50/50 繼承雙親種族、資質成長區間繼承（最高突破種族上限 108%）與去重技能池獨立保留抽取。
+  - **實戰串接**：養成後的出戰召喚獸直接透過 `PetStatCalculator` 映射到 `BattleEngine`，帶著真實面板與技能參與 5v5 戰鬥。
+- **存檔版本遷移 (`schema_version = 3`)**：舊版 M1（v1 / v2）存檔可無報錯自動遷移至 M2（v3）結構化寵物名冊。
+- **雙階段 CI 無頭測試**：GitHub Actions 先自動執行 `tests/run_m1_tests.gd` 與 `tests/run_m2_tests.gd`（含 2,000 次蒙地卡羅機率回歸檢查），全綠通過後自動打包 `.exe` 與 `.apk`。
+
+## 4 步取得 Windows `.exe` 與 Android `.apk`
+
+1. 在 GitHub 建立或沿用你的倉庫。
+2. 解壓 `turn_based_rpg_m2_godot4.zip`，將 `turn_based_rpg_m2/` 內的**全部檔案（含 `.github/workflows/build.yml` 與 `.gitignore`）**推送到 `main` 分支。
+3. 進入倉庫 **Actions** 分頁，等待 `Headless Core Verification`（跑完 M1 + M2 測試）-> `Windows (.exe)` 與 `Android Debug (.apk)` 全綠完成。
+4. 在頁面底部的 **Artifacts** 區塊下載 `windows-exe` 與 `android-apk`；推送 `v0.2.0` 等 `v*` 標籤時會自動發布到 **Releases**。
