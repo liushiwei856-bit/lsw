@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "items": [
+    {
+      "id": "item_hp_pill",
+      "name": "金創藥",
+      "category": "consumable",
+      "value": 50
+    },
+    {
+      "id": "item_mp_pill",
+      "name": "歸元丹",
+      "category": "consumable",
+      "value": 60
+    },
+    {
+      "id": "item_pet_dew",
+      "name": "金柳露",
+      "category": "cultivation",
+      "value": 200
+    },
+    {
+      "id": "item_beast_manual",
+      "name": "獸訣殘頁",
+      "category": "cultivation",
+      "value": 300
+    },
+    {
+      "id": "book_triple_slash",
+      "name": "獸訣·三連斬",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_storm_aoe",
+      "name": "獸訣·雷霆捲雨",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_high_crit",
+      "name": "高級必殺獸訣",
+      "category": "pet_book",
+      "value": 480
+    },
+    {
+      "id": "book_high_vanguard",
+      "name": "高級偷襲獸訣",
+      "category": "pet_book",
+      "value": 480
+    },
+    {
+      "id": "book_high_magic",
+      "name": "高級魔心獸訣",
+      "category": "pet_book",
+      "value": 480
+    },
+    {
+      "id": "book_high_swift",
+      "name": "高級敏捷獸訣",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_high_fortitude",
+      "name": "高級強身獸訣",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_high_iron",
+      "name": "高級防禦獸訣",
+      "category": "pet_book",
+      "value": 450
+    }
+  ],
+  "drop_tables": [
+    {
+      "id": "drop_wild_patrol",
+      "exp_reward": 360,
+      "gold_min": 220,
+      "gold_max": 380,
+      "entries": [
+        {
+          "item_id": "item_hp_pill",
+          "weight": 30,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "item_mp_pill",
+          "weight": 20,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "item_pet_dew",
+          "weight": 30,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "book_high_crit",
+          "weight": 6,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_vanguard",
+          "weight": 6,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_swift",
+          "weight": 4,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_fortitude",
+          "weight": 4,
+          "min_qty": 1,
+          "max_qty": 1
+        }
+      ]
+    }
+  ]
+}

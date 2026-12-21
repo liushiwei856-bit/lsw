@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "sk_basic_attack",
+      "name": "普通攻擊",
+      "description": "對單名敵方造成 100% 物理傷害，無消耗。",
+      "category": "physical",
+      "target_type": "single_enemy",
+      "max_targets": 1,
+      "cost_type": "none",
+      "cost_value": 0.0,
+      "cooldown": 0,
+      "hits": [
+        1.0
+      ],
+      "base_hit_rate": 1.0,
+      "apply_self_buff": "",
+      "apply_target_buff": "",
+      "can_trigger_counter": true,
+      "ai_tags": [
+        "basic"
+      ]
+    },
+    {
+      "id": "sk_defend",
+      "name": "防禦",
+      "description": "本回合進入防禦姿態，所受傷害降低 50%。",
+      "category": "buff",
+      "target_type": "self",
+      "max_targets": 1,
+      "cost_type": "none",
+      "cost_value": 0.0,
+      "cooldown": 0,
+      "hits": [],
+      "base_hit_rate": 1.0,
+      "apply_self_buff": "buff_defending",
+      "apply_target_buff": "",
+      "can_trigger_counter": false,
+      "ai_tags": [
+        "defensive"
+      ]
+    },
+    {
+      "id": "sk_triple_slash",
+      "name": "三連斬",
+      "description": "消耗當前上限 10% 氣血，連續斬擊敵方單體 3 次（0.9 / 1.0 / 1.15 倍），施放後進入 1 回合虛弱調息。",
+      "category": "physical",
+      "target_type": "single_enemy",
+      "max_targets": 1,
+      "cost_type": "hp_percent",
+      "cost_value": 0.1,
+      "cooldown": 2,
+      "hits": [
+        0.9,
+        1.0,
+        1.15
+      ],
+      "base_hit_rate": 1.0,
+      "apply_self_buff": "buff_exhausted",
+      "apply_target_buff": "",
+      "can_trigger_counter": true,
+      "ai_tags": [
+        "burst",
+        "finisher"
+      ]
+    },
+    {
+      "id": "sk_storm_aoe",
+      "name": "雷霆捲雨",
+      "description": "消耗 25 法力，召喚雷雨攻擊最多 4 名敵方單位（0.78 倍法術傷害）。",
+      "category": "magic",
+      "target_type": "multi_enemy",
+      "max_targets": 4,
+      "cost_type": "mp_flat",
+      "cost_value": 25.0,
+      "cooldown": 0,
+      "hits": [
+        0.78
+      ],
+      "base_hit_rate": 1.0,
+      "apply_self_buff": "",
+      "apply_target_buff": "",
+      "can_trigger_counter": false,
+      "ai_tags": [
+        "aoe",
+        "magic"
+      ]
+    },
+    {
+      "id": "sk_mind_seal",
+      "name": "失心封印",
+      "description": "消耗 20 法力，有機率封印目標 2 回合（禁止普攻與技能）並降低其防禦。",
+      "category": "seal",
+      "target_type": "single_enemy",
+      "max_targets": 1,
+      "cost_type": "mp_flat",
+      "cost_value": 20.0,
+      "cooldown": 1,
+      "hits": [],
+      "base_hit_rate": 0.62,
+      "apply_self_buff": "",
+      "apply_target_buff": "buff_mind_seal",
+      "can_trigger_counter": false,
+      "ai_tags": [
+        "control",
+        "seal"
+      ]
+    },
+    {
+      "id": "sk_group_heal",
+      "name": "慈光普渡",
+      "description": "消耗 30 法力，治療己方氣血比例最低的 3 名隊友並附加 2 回合回春。",
+      "category": "heal",
+      "target_type": "multi_ally",
+      "max_targets": 3,
+      "cost_type": "mp_flat",
+      "cost_value": 30.0,
+      "cooldown": 1,
+      "hits": [
+        0.95
+      ],
+      "base_hit_rate": 1.0,
+      "apply_self_buff": "",
+      "apply_target_buff": "buff_regen",
+      "can_trigger_counter": false,
+      "ai_tags": [
+        "heal",
+        "support"
+      ]
+    },
+    {
+      "id": "sk_iron_guard",
+      "name": "反震金剛",
+      "description": "消耗 18 法力，為己方單體施加 2 回合反震金剛（+20% 物防、75% 反擊）。",
+      "category": "buff",
+      "target_type": "single_ally",
+      "max_targets": 1,
+      "cost_type": "mp_flat",
+      "cost_value": 18.0,
+      "cooldown": 2,
+      "hits": [],
+      "base_hit_rate": 1.0,
+      "apply_self_buff": "",
+      "apply_target_buff": "buff_counter_stance",
+      "can_trigger_counter": false,
+      "ai_tags": [
+        "support",
+        "defensive"
+      ]
+    },
+    {
+      "id": "sk_poison_mist",
+      "name": "幽冥毒霧",
+      "description": "消耗 22 法力，對最多 3 名敵方造成 0.55 倍法傷並施加 3 回合劇毒。",
+      "category": "magic",
+      "target_type": "multi_enemy",
+      "max_targets": 3,
+      "cost_type": "mp_flat",
+      "cost_value": 22.0,
+      "cooldown": 2,
+      "hits": [
+        0.55
+      ],
+      "base_hit_rate": 0.7,
+      "apply_self_buff": "",
+      "apply_target_buff": "buff_poison",
+      "can_trigger_counter": false,
+      "ai_tags": [
+        "aoe",
+        "debuff"
+      ]
+    }
+  ]
+}

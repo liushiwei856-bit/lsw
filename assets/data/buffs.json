@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "buffs": [
+    {
+      "id": "buff_exhausted",
+      "name": "虛弱調息",
+      "type": "debuff",
+      "stack_rule": "refresh_duration",
+      "max_stacks": 1,
+      "duration_turns": 1,
+      "dispelable": false,
+      "blocks_actions": [
+        "cast_skill",
+        "physical_attack"
+      ],
+      "stat_modifiers": [
+        {
+          "stat": "pdef",
+          "mode": "percent",
+          "value": -0.15
+        }
+      ],
+      "dot_percent_max_hp": 0.0,
+      "hot_percent_max_hp": 0.0,
+      "counter_chance": 0.0,
+      "damage_taken_mult": 1.0
+    },
+    {
+      "id": "buff_mind_seal",
+      "name": "失心封印",
+      "type": "debuff",
+      "stack_rule": "refresh_duration",
+      "max_stacks": 1,
+      "duration_turns": 2,
+      "dispelable": true,
+      "blocks_actions": [
+        "cast_skill",
+        "physical_attack"
+      ],
+      "stat_modifiers": [
+        {
+          "stat": "pdef",
+          "mode": "percent",
+          "value": -0.15
+        },
+        {
+          "stat": "mdef",
+          "mode": "percent",
+          "value": -0.1
+        }
+      ],
+      "dot_percent_max_hp": 0.0,
+      "hot_percent_max_hp": 0.0,
+      "counter_chance": 0.0,
+      "damage_taken_mult": 1.0
+    },
+    {
+      "id": "buff_defending",
+      "name": "防禦姿態",
+      "type": "buff",
+      "stack_rule": "refresh_duration",
+      "max_stacks": 1,
+      "duration_turns": 1,
+      "dispelable": false,
+      "blocks_actions": [],
+      "stat_modifiers": [],
+      "dot_percent_max_hp": 0.0,
+      "hot_percent_max_hp": 0.0,
+      "counter_chance": 0.0,
+      "damage_taken_mult": 0.5
+    },
+    {
+      "id": "buff_counter_stance",
+      "name": "反震金剛",
+      "type": "buff",
+      "stack_rule": "refresh_duration",
+      "max_stacks": 1,
+      "duration_turns": 2,
+      "dispelable": true,
+      "blocks_actions": [],
+      "stat_modifiers": [
+        {
+          "stat": "pdef",
+          "mode": "percent",
+          "value": 0.2
+        }
+      ],
+      "dot_percent_max_hp": 0.0,
+      "hot_percent_max_hp": 0.0,
+      "counter_chance": 0.75,
+      "damage_taken_mult": 0.85
+    },
+    {
+      "id": "buff_poison",
+      "name": "幽冥劇毒",
+      "type": "debuff",
+      "stack_rule": "refresh_duration",
+      "max_stacks": 1,
+      "duration_turns": 3,
+      "dispelable": true,
+      "blocks_actions": [],
+      "stat_modifiers": [],
+      "dot_percent_max_hp": 0.08,
+      "hot_percent_max_hp": 0.0,
+      "counter_chance": 0.0,
+      "damage_taken_mult": 1.0
+    },
+    {
+      "id": "buff_regen",
+      "name": "靈泉回春",
+      "type": "buff",
+      "stack_rule": "refresh_duration",
+      "max_stacks": 1,
+      "duration_turns": 2,
+      "dispelable": true,
+      "blocks_actions": [],
+      "stat_modifiers": [],
+      "dot_percent_max_hp": 0.0,
+      "hot_percent_max_hp": 0.1,
+      "counter_chance": 0.0,
+      "damage_taken_mult": 1.0
+    }
+  ]
+}

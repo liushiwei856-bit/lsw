@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "wash_cost_item_id": "item_pet_dew",
+    "wash_cost_qty": 1,
+    "wash_pity_threshold": 10,
+    "wash_pity_quantile": 0.75,
+    "wash_pity_min_skills": 3,
+    "book_expansion_chances": {
+      "0": 1.0,
+      "1": 0.65,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "fusion_aptitude_factor_min": 0.88,
+    "fusion_aptitude_factor_max": 1.12,
+    "fusion_aptitude_floor_ratio": 0.85,
+    "fusion_aptitude_cap_ratio": 1.08,
+    "fusion_growth_factor_min": 0.94,
+    "fusion_growth_factor_max": 1.06,
+    "fusion_growth_cap_ratio": 1.04,
+    "fusion_skill_retain_prob": 0.55,
+    "fusion_max_replaceable_skills": 9,
+    "blank_pet_price_gold": 500
+  },
+  "pet_passives": [
+    {
+      "id": "ps_bound_flame",
+      "name": "炎魂天賦",
+      "description": "赤焰靈獸必帶綁定技（打書不可覆蓋）：物理攻擊 +8%。",
+      "is_bound_trait": true,
+      "stat_bonus": {
+        "patk_pct": 0.08
+      }
+    },
+    {
+      "id": "ps_bound_storm",
+      "name": "雷羽天賦",
+      "description": "雷翼天鷹必帶綁定技（打書不可覆蓋）：法術攻擊 +8%。",
+      "is_bound_trait": true,
+      "stat_bonus": {
+        "matk_pct": 0.08
+      }
+    },
+    {
+      "id": "ps_bound_shell",
+      "name": "玄甲天賦",
+      "description": "玄龜靈盾必帶綁定技（打書不可覆蓋）：物理防禦 +12%。",
+      "is_bound_trait": true,
+      "stat_bonus": {
+        "pdef_pct": 0.12
+      }
+    },
+    {
+      "id": "ps_bound_ghost",
+      "name": "幽冥天賦",
+      "description": "幽冥鬼將必帶綁定技（打書不可覆蓋）：暴擊率 +6%，速度 +5%。",
+      "is_bound_trait": true,
+      "stat_bonus": {
+        "crit_flat": 0.06,
+        "spd_pct": 0.05
+      }
+    },
+    {
+      "id": "ps_high_crit",
+      "name": "高級必殺",
+      "description": "被動技：暴擊率 +12%。",
+      "is_bound_trait": false,
+      "stat_bonus": {
+        "crit_flat": 0.12
+      }
+    },
+    {
+      "id": "ps_high_vanguard",
+      "name": "高級偷襲",
+      "description": "被動技：物理攻擊 +15%。",
+      "is_bound_trait": false,
+      "stat_bonus": {
+        "patk_pct": 0.15
+      }
+    },
+    {
+      "id": "ps_high_magic",
+      "name": "高級魔心",
+      "description": "被動技：法術攻擊 +15%。",
+      "is_bound_trait": false,
+      "stat_bonus": {
+        "matk_pct": 0.15
+      }
+    },
+    {
+      "id": "ps_high_swift",
+      "name": "高級敏捷",
+      "description": "被動技：速度 +14%。",
+      "is_bound_trait": false,
+      "stat_bonus": {
+        "spd_pct": 0.14
+      }
+    },
+    {
+      "id": "ps_high_fortitude",
+      "name": "高級強身",
+      "description": "被動技：氣血上限 +18%。",
+      "is_bound_trait": false,
+      "stat_bonus": {
+        "hp_pct": 0.18
+      }
+    },
+    {
+      "id": "ps_high_iron",
+      "name": "高級防禦",
+      "description": "被動技：物理防禦 +20%，法術防禦 +12%。",
+      "is_bound_trait": false,
+      "stat_bonus": {
+        "pdef_pct": 0.2,
+        "mdef_pct": 0.12
+      }
+    }
+  ],
+  "pet_books": [
+    {
+      "item_id": "book_triple_slash",
+      "skill_id": "sk_triple_slash",
+      "name": "獸訣·三連斬"
+    },
+    {
+      "item_id": "book_storm_aoe",
+      "skill_id": "sk_storm_aoe",
+      "name": "獸訣·雷霆捲雨"
+    },
+    {
+      "item_id": "book_high_crit",
+      "skill_id": "ps_high_crit",
+      "name": "高級必殺獸訣"
+    },
+    {
+      "item_id": "book_high_vanguard",
+      "skill_id": "ps_high_vanguard",
+      "name": "高級偷襲獸訣"
+    },
+    {
+      "item_id": "book_high_magic",
+      "skill_id": "ps_high_magic",
+      "name": "高級魔心獸訣"
+    },
+    {
+      "item_id": "book_high_swift",
+      "skill_id": "ps_high_swift",
+      "name": "高級敏捷獸訣"
+    },
+    {
+      "item_id": "book_high_fortitude",
+      "skill_id": "ps_high_fortitude",
+      "name": "高級強身獸訣"
+    },
+    {
+      "item_id": "book_high_iron",
+      "skill_id": "ps_high_iron",
+      "name": "高級防禦獸訣"
+    }
+  ],
+  "pet_species": [
+    {
+      "id": "pet_flame_beast",
+      "name": "赤焰靈獸",
+      "role": "pet_striker",
+      "color_hex": "#e5c07b",
+      "primary_aptitude": "atk",
+      "aptitude_ranges": {
+        "atk": [
+          1180,
+          1550
+        ],
+        "def": [
+          1020,
+          1380
+        ],
+        "hp": [
+          3200,
+          4400
+        ],
+        "mag": [
+          1500,
+          2200
+        ],
+        "spd": [
+          1080,
+          1450
+        ]
+      },
+      "growth_range": [
+        1.14,
+        1.28
+      ],
+      "bound_skills": [
+        "ps_bound_flame"
+      ],
+      "pool_skills": [
+        "sk_triple_slash",
+        "ps_high_crit",
+        "ps_high_vanguard",
+        "ps_high_swift",
+        "ps_high_fortitude",
+        "sk_iron_guard"
+      ],
+      "wash_skill_count_weights": [
+        {
+          "count": 1,
+          "weight": 20
+        },
+        {
+          "count": 2,
+          "weight": 42
+        },
+        {
+          "count": 3,
+          "weight": 28
+        },
+        {
+          "count": 4,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "pet_thunder_hawk",
+      "name": "雷翼天鷹",
+      "role": "pet_magic",
+      "color_hex": "#61afef",
+      "primary_aptitude": "mag",
+      "aptitude_ranges": {
+        "atk": [
+          960,
+          1300
+        ],
+        "def": [
+          980,
+          1320
+        ],
+        "hp": [
+          2900,
+          4000
+        ],
+        "mag": [
+          2100,
+          2900
+        ],
+        "spd": [
+          1220,
+          1580
+        ]
+      },
+      "growth_range": [
+        1.15,
+        1.29
+      ],
+      "bound_skills": [
+        "ps_bound_storm"
+      ],
+      "pool_skills": [
+        "sk_storm_aoe",
+        "sk_poison_mist",
+        "ps_high_magic",
+        "ps_high_swift",
+        "ps_high_crit",
+        "ps_high_fortitude"
+      ],
+      "wash_skill_count_weights": [
+        {
+          "count": 1,
+          "weight": 20
+        },
+        {
+          "count": 2,
+          "weight": 42
+        },
+        {
+          "count": 3,
+          "weight": 28
+        },
+        {
+          "count": 4,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "pet_jade_tortoise",
+      "name": "玄龜靈盾",
+      "role": "pet_tank",
+      "color_hex": "#98c379",
+      "primary_aptitude": "hp",
+      "aptitude_ranges": {
+        "atk": [
+          920,
+          1240
+        ],
+        "def": [
+          1240,
+          1620
+        ],
+        "hp": [
+          3900,
+          5200
+        ],
+        "mag": [
+          1600,
+          2300
+        ],
+        "spd": [
+          820,
+          1120
+        ]
+      },
+      "growth_range": [
+        1.13,
+        1.26
+      ],
+      "bound_skills": [
+        "ps_bound_shell"
+      ],
+      "pool_skills": [
+        "sk_iron_guard",
+        "sk_group_heal",
+        "ps_high_fortitude",
+        "ps_high_iron",
+        "ps_high_swift"
+      ],
+      "wash_skill_count_weights": [
+        {
+          "count": 1,
+          "weight": 20
+        },
+        {
+          "count": 2,
+          "weight": 42
+        },
+        {
+          "count": 3,
+          "weight": 28
+        },
+        {
+          "count": 4,
+          "weight": 10
+        }
+      ]
+    },
+    {
+      "id": "pet_nether_general",
+      "name": "幽冥鬼將",
+      "role": "pet_striker",
+      "color_hex": "#c678dd",
+      "primary_aptitude": "atk",
+      "aptitude_ranges": {
+        "atk": [
+          1240,
+          1600
+        ],
+        "def": [
+          1080,
+          1440
+        ],
+        "hp": [
+          3400,
+          4600
+        ],
+        "mag": [
+          1400,
+          2050
+        ],
+        "spd": [
+          1140,
+          1500
+        ]
+      },
+      "growth_range": [
+        1.16,
+        1.3
+      ],
+      "bound_skills": [
+        "ps_bound_ghost"
+      ],
+      "pool_skills": [
+        "sk_triple_slash",
+        "sk_poison_mist",
+        "ps_high_crit",
+        "ps_high_vanguard",
+        "ps_high_swift",
+        "ps_high_iron"
+      ],
+      "wash_skill_count_weights": [
+        {
+          "count": 1,
+          "weight": 20
+        },
+        {
+          "count": 2,
+          "weight": 42
+        },
+        {
+          "count": 3,
+          "weight": 28
+        },
+        {
+          "count": 4,
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}
