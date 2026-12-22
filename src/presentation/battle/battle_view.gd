@@ -1,17 +1,19 @@
 extends Control
 
-signal battle_finished(outcome: String, rewards: Dictionary)
+signal battle_finished(outcome: String, rewards: Dictionary, encounter_id: String, consumed_items: Dictionary, tower_floor: int)
 
 const BattleEngine = preload("res://src/core/battle_engine.gd")
 const BattleModels = preload("res://src/core/battle_models.gd")
 const AssetLoader = preload("res://src/adapters/asset_loader.gd")
 const CharacterRigScript = preload("res://src/presentation/components/character_rig.gd")
 const FloatingTextPoolScript = preload("res://src/presentation/components/floating_text_pool.gd")
+const VfxPoolScript = preload("res://src/presentation/components/vfx_pool.gd")
 const SafeAreaScript = preload("res://src/presentation/ui/safe_area_container.gd")
 
 const ARENA_BG_PATH := "res://assets/art/maps/map_battle_arena_bg.png"
+const HIT_STOP_NORMAL := 0.045
+const HIT_STOP_CRIT := 0.090
 
-# 斜 45 度 5v5 經典對陣站位（左上敵方 5 位 vs 右下己方 4 主角 + 1 出戰召喚獸）
 const ENEMY_FORMATION: Array = [
 	Vector2(310, 470),
 	Vector2(455, 420),
@@ -37,22 +39,30 @@ var is_playing_events: bool = false
 var current_actor_index: int = 0
 var active_player_actors: Array = []
 var selected_skill_id: String = "sk_basic_attack"
+var selected_item_id: String = ""
 var selected_target_id: String = ""
 var active_pet_species_id: String = "pet_flame_beast"
+var current_encounter_id: String = "enc_wild_patrol"
+var current_tower_floor: int = 0
+var formation_banner_label: Label = null
+var acting_unit_id: String = ""
 
 var battle_stage: Node2D = null
 var entities_layer: Node2D = null
 var vfx_layer: Node2D = null
+var vfx_pool = null
 var floating_pool = null
 var unit_rigs: Dictionary = {}
 
 var header_label: Label = null
+var turn_order_bar: HBoxContainer = null
 var speed_btn: Button = null
 var mute_btn: Button = null
 var log_panel: PanelContainer = null
 var log_box: RichTextLabel = null
 var tooltip_label: Label = null
 var skill_bar: HBoxContainer = null
+var item_picker_bar: HBoxContainer = null
 var result_overlay: Control = null
 var result_label: Label = null
 
@@ -72,27 +82,36 @@ func _ready() -> void:
 	_refresh_mute_button()
 
 
-func start_encounter(p_config_repo, seed_value: int, player_level: int = 30, active_pet_data: Dictionary = {}) -> void:
+func start_encounter(p_config_repo, seed_value: int, player_level: int = 30, active_pet_data: Dictionary = {}, hero_states: Array = [], equipment_bag: Array = [], p_encounter_id: String = "enc_wild_patrol", p_inventory: Dictionary = {}, player_formation_id: String = "form_none", tower_floor: int = 0, cultivation_state: Dictionary = {}, party_ids: Array = []) -> void:
 	config_repo = p_config_repo
 	engine = BattleEngine.new(config_repo)
 	is_playing_events = false
+	acting_unit_id = ""
+	selected_item_id = ""
+	current_encounter_id = p_encounter_id
+	current_tower_floor = tower_floor
 	active_pet_species_id = str(active_pet_data.get("species_id", "pet_flame_beast"))
 	if result_overlay != null:
 		result_overlay.visible = false
+	if item_picker_bar != null:
+		item_picker_bar.visible = false
 	if log_box != null:
 		log_box.clear()
 
-	var bonus: int = maxi(0, player_level - 30)
-	var init_events: Array = engine.start_battle(
-		config_repo.get_default_player_party_ids(),
-		config_repo.get_default_enemy_party_ids(),
-		seed_value,
-		"drop_wild_patrol",
-		bonus,
-		active_pet_data
-	)
+	var init_events: Array = []
+	var enc_title: String = "5v5 戰鬥"
+	if tower_floor > 0:
+		init_events = engine.start_tower_floor(tower_floor, seed_value, active_pet_data, hero_states, equipment_bag, p_inventory, player_formation_id, cultivation_state, party_ids)
+		enc_title = "大雁塔 第 %d 層" % tower_floor
+	else:
+		var enc_cfg: Dictionary = config_repo.get_encounter(p_encounter_id)
+		init_events = engine.start_encounter_by_id(p_encounter_id, seed_value, active_pet_data, hero_states, equipment_bag, p_inventory, player_formation_id, cultivation_state, party_ids)
+		enc_title = str(enc_cfg.get("name", "5v5 戰鬥"))
 	_rebuild_unit_rigs()
-	_append_log("[color=#f0c975]=== 2.5D 5v5 戰鬥開始（Seed: %d）===[/color]" % seed_value)
+	_refresh_turn_order_bar()
+	if formation_banner_label != null:
+		formation_banner_label.text = str(engine.formation_matchup.get("summary", ""))
+	_append_log("[color=#f0c975]=== %s（Seed: %d）===[/color]" % [enc_title, seed_value])
 	await _play_event_queue(init_events)
 	_begin_player_command_selection()
 
@@ -128,6 +147,11 @@ func _build_stage() -> void:
 	vfx_layer.z_index = 30
 	battle_stage.add_child(vfx_layer)
 
+	vfx_pool = Node2D.new()
+	vfx_pool.name = "VfxPool"
+	vfx_pool.set_script(VfxPoolScript)
+	vfx_layer.add_child(vfx_pool)
+
 	floating_pool = Node2D.new()
 	floating_pool.name = "FloatingTextPool"
 	floating_pool.set_script(FloatingTextPoolScript)
@@ -143,13 +167,13 @@ func _build_ui() -> void:
 
 	var root_vbox := VBoxContainer.new()
 	root_vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root_vbox.add_theme_constant_override("separation", 12)
+	root_vbox.add_theme_constant_override("separation", 8)
 	root_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_safe.add_child(root_vbox)
 
 	# Top HUD Bar
 	var top_bar := HBoxContainer.new()
-	top_bar.add_theme_constant_override("separation", 14)
+	top_bar.add_theme_constant_override("separation", 12)
 	root_vbox.add_child(top_bar)
 
 	var header_panel := PanelContainer.new()
@@ -158,13 +182,13 @@ func _build_ui() -> void:
 
 	header_label = Label.new()
 	header_label.text = "回合 1 | 請下達指令"
-	header_label.add_theme_font_size_override("font_size", 26)
+	header_label.add_theme_font_size_override("font_size", 24)
 	header_panel.add_child(header_label)
 
 	var log_toggle := Button.new()
 	log_toggle.text = "戰報"
-	log_toggle.custom_minimum_size = Vector2(120, 96)
-	log_toggle.add_theme_font_size_override("font_size", 22)
+	log_toggle.custom_minimum_size = Vector2(116, 86)
+	log_toggle.add_theme_font_size_override("font_size", 21)
 	log_toggle.pressed.connect(func():
 		_play_sfx("ui", "click")
 		if log_panel != null:
@@ -174,8 +198,8 @@ func _build_ui() -> void:
 
 	mute_btn = Button.new()
 	mute_btn.text = "音效: 開"
-	mute_btn.custom_minimum_size = Vector2(130, 96)
-	mute_btn.add_theme_font_size_override("font_size", 22)
+	mute_btn.custom_minimum_size = Vector2(126, 86)
+	mute_btn.add_theme_font_size_override("font_size", 21)
 	mute_btn.pressed.connect(func():
 		if audio_player != null:
 			audio_player.toggle_mute()
@@ -185,19 +209,41 @@ func _build_ui() -> void:
 
 	speed_btn = Button.new()
 	speed_btn.text = "倍速: 1x"
-	speed_btn.custom_minimum_size = Vector2(150, 96)
-	speed_btn.add_theme_font_size_override("font_size", 22)
+	speed_btn.custom_minimum_size = Vector2(140, 86)
+	speed_btn.add_theme_font_size_override("font_size", 21)
 	speed_btn.pressed.connect(_cycle_speed)
 	top_bar.add_child(speed_btn)
 
 	var auto_btn := Button.new()
+	auto_btn.theme_type_variation = &"JadeActionButton"
 	auto_btn.text = "本回合自動"
-	auto_btn.custom_minimum_size = Vector2(170, 96)
-	auto_btn.add_theme_font_size_override("font_size", 22)
+	auto_btn.custom_minimum_size = Vector2(166, 86)
+	auto_btn.add_theme_font_size_override("font_size", 21)
 	auto_btn.pressed.connect(_on_auto_round_pressed)
 	top_bar.add_child(auto_btn)
 
-	# Middle open viewport area (clicks fall through to 2.5D CharacterRig targets) + collapsible combat log
+	# Formation Matchup Banner
+	formation_banner_label = Label.new()
+	formation_banner_label.text = ""
+	formation_banner_label.add_theme_font_size_override("font_size", 19)
+	formation_banner_label.modulate = Color("#ffe599")
+	root_vbox.add_child(formation_banner_label)
+
+	# Turn Order Preview Strip (行動條／本回合出手順序預覽)
+	var order_panel := PanelContainer.new()
+	order_panel.modulate = Color(1.0, 1.0, 1.0, 0.90)
+	root_vbox.add_child(order_panel)
+
+	var order_scroll := ScrollContainer.new()
+	order_scroll.custom_minimum_size = Vector2(0, 48)
+	order_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	order_panel.add_child(order_scroll)
+
+	turn_order_bar = HBoxContainer.new()
+	turn_order_bar.add_theme_constant_override("separation", 8)
+	order_scroll.add_child(turn_order_bar)
+
+	# Middle open viewport area + collapsible combat log
 	var mid_row := HBoxContainer.new()
 	mid_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	mid_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -220,21 +266,27 @@ func _build_ui() -> void:
 	log_box.add_theme_font_size_override("normal_font_size", 19)
 	log_panel.add_child(log_box)
 
+	# Consumable Item Picker Bar (hidden until "道具" tapped)
+	item_picker_bar = HBoxContainer.new()
+	item_picker_bar.visible = false
+	item_picker_bar.add_theme_constant_override("separation", 14)
+	root_vbox.add_child(item_picker_bar)
+
 	# Bottom Tooltip + Touch Command Bar
 	var tip_panel := PanelContainer.new()
 	root_vbox.add_child(tip_panel)
 
 	tooltip_label = Label.new()
-	tooltip_label.text = "提示：點選下方技能並直接點擊 2.5D 場上角色指定目標，再點「確認出手」。"
-	tooltip_label.add_theme_font_size_override("font_size", 21)
+	tooltip_label.text = "提示：上方行動條顯示本回合出手順序；點選技能或「道具」並點選場上目標，再點「確認出手」。"
+	tooltip_label.add_theme_font_size_override("font_size", 20)
 	tooltip_label.modulate = Color("#98c379")
 	tip_panel.add_child(tooltip_label)
 
 	skill_bar = HBoxContainer.new()
-	skill_bar.add_theme_constant_override("separation", 16)
+	skill_bar.add_theme_constant_override("separation", 14)
 	root_vbox.add_child(skill_bar)
 
-	# Result Overlay (Centered for 4:3 ~ 21:9)
+	# Result Overlay
 	var modal_backdrop := ColorRect.new()
 	modal_backdrop.visible = false
 	modal_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -247,7 +299,8 @@ func _build_ui() -> void:
 	modal_backdrop.add_child(center_box)
 
 	var modal_panel := PanelContainer.new()
-	modal_panel.custom_minimum_size = Vector2(680, 340)
+	modal_panel.theme_type_variation = &"ScrollModalPanel"
+	modal_panel.custom_minimum_size = Vector2(720, 380)
 	center_box.add_child(modal_panel)
 
 	var modal_margin := MarginContainer.new()
@@ -269,15 +322,57 @@ func _build_ui() -> void:
 	rv.add_child(result_label)
 
 	var close_btn := Button.new()
+	close_btn.theme_type_variation = &"PrimaryGoldButton"
 	close_btn.text = "返回探索地圖"
 	close_btn.custom_minimum_size = Vector2(260, 96)
 	close_btn.add_theme_font_size_override("font_size", 26)
 	close_btn.pressed.connect(func():
 		_play_sfx("ui", "click")
 		result_overlay.visible = false
-		battle_finished.emit(engine.outcome, engine.last_rewards)
+		battle_finished.emit(engine.outcome, engine.last_rewards, current_encounter_id, engine.consumed_items.duplicate(true), current_tower_floor)
 	)
 	rv.add_child(close_btn)
+
+
+func _refresh_turn_order_bar() -> void:
+	if turn_order_bar == null or engine == null:
+		return
+	for c in turn_order_bar.get_children():
+		c.queue_free()
+
+	var title_lbl := Label.new()
+	title_lbl.text = "出手序:"
+	title_lbl.add_theme_font_size_override("font_size", 18)
+	title_lbl.modulate = Color("#f0c975")
+	turn_order_bar.add_child(title_lbl)
+
+	var preview: Array = engine.get_turn_order_preview()
+	for i in range(preview.size()):
+		var entry: Dictionary = preview[i]
+		var eid: String = str(entry["instance_id"])
+		var is_player: bool = str(entry["team"]) == "player"
+		var is_boss: bool = bool(entry.get("is_boss", false))
+		var acted: bool = bool(entry.get("has_acted", false))
+		var is_now: bool = (eid == acting_unit_id)
+
+		var badge := Button.new()
+		badge.disabled = true
+		badge.custom_minimum_size = Vector2(138, 42)
+		badge.add_theme_font_size_override("font_size", 16)
+		var tag: String = "我" if is_player else ("王" if is_boss else "敵")
+		var now_mark: String = "▶" if is_now else ("%d." % (i + 1))
+		badge.text = "%s[%s]%s(%d)" % [now_mark, tag, str(entry["name"]).substr(0, 3), int(entry["speed"])]
+		if is_now:
+			badge.theme_type_variation = &"TurnOrderBadgeActive"
+		elif acted:
+			badge.theme_type_variation = &"TurnOrderBadgeActed"
+		elif is_player:
+			badge.theme_type_variation = &"TurnOrderBadgePlayer"
+		elif is_boss:
+			badge.theme_type_variation = &"TurnOrderBadgeBoss"
+		else:
+			badge.theme_type_variation = &"TurnOrderBadgeEnemy"
+		turn_order_bar.add_child(badge)
 
 
 func _rebuild_unit_rigs() -> void:
@@ -333,6 +428,7 @@ func _refresh_all_rigs() -> void:
 		for b in u.buffs:
 			tags.append("%s(%d)" % [b.name.substr(0, 2), b.remaining_turns])
 		rig.update_bars(u.hp, u.max_hp, u.mp, u.max_mp, " ".join(tags))
+		rig.update_sp_bar(u.sp, u.max_sp, u.team == "player")
 		if u.instance_id == selected_target_id and u.is_alive():
 			rig.set_highlight("target")
 		elif u.instance_id == current_actor_id and u.is_alive():
@@ -344,22 +440,29 @@ func _refresh_all_rigs() -> void:
 func _begin_player_command_selection() -> void:
 	if engine == null or engine.outcome != "ongoing":
 		return
+	acting_unit_id = ""
 	active_player_actors = engine.get_living_units_by_team("player")
 	current_actor_index = 0
+	_refresh_turn_order_bar()
 	_prompt_current_actor()
 
 
 func _prompt_current_actor() -> void:
 	if current_actor_index >= active_player_actors.size():
+		if item_picker_bar != null:
+			item_picker_bar.visible = false
 		_run_round_execution(false)
 		return
 
 	var actor = active_player_actors[current_actor_index]
 	selected_skill_id = "sk_basic_attack"
+	selected_item_id = ""
+	if item_picker_bar != null:
+		item_picker_bar.visible = false
 	var living_enemies: Array = engine.get_living_units_by_team("enemy")
 	selected_target_id = living_enemies[0].instance_id if not living_enemies.is_empty() else actor.instance_id
-	header_label.text = "回合 %d | 當前指令：%s (%d/%d)" % [
-		engine.round_number, actor.name, current_actor_index + 1, active_player_actors.size()
+	header_label.text = "回合 %d | 當前指令：%s (%d/%d) | 憤怒 SP：%d/%d" % [
+		engine.round_number, actor.name, current_actor_index + 1, active_player_actors.size(), actor.sp, actor.max_sp
 	]
 	_rebuild_skill_bar(actor)
 	_refresh_all_rigs()
@@ -374,14 +477,23 @@ func _rebuild_skill_bar(actor) -> void:
 		var scfg: Dictionary = config_repo.get_skill(skill_id)
 		var check: Dictionary = engine.can_use_skill(actor, skill_id)
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(130, 96)
+		btn.custom_minimum_size = Vector2(120, 96)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.add_theme_font_size_override("font_size", 22)
-		btn.text = str(scfg.get("name", skill_id))
+		btn.add_theme_font_size_override("font_size", 21)
+		var is_stunt: bool = bool(scfg.get("is_stunt", false))
+		if is_stunt:
+			var sp_need: int = actor.get_effective_sp_cost(int(ceil(float(scfg.get("cost_value", 0.0)))))
+			btn.text = "[特技]%s (%dSP)" % [str(scfg.get("name", skill_id)), sp_need]
+			btn.theme_type_variation = &"PrimaryGoldButton"
+		else:
+			btn.text = str(scfg.get("name", skill_id))
 		btn.disabled = not bool(check.get("ok", false))
 		btn.mouse_entered.connect(func(): _show_skill_info(scfg, check))
 		btn.pressed.connect(func():
 			_play_sfx("ui", "click")
+			selected_item_id = ""
+			if item_picker_bar != null:
+				item_picker_bar.visible = false
 			selected_skill_id = skill_id
 			_show_skill_info(scfg, check)
 			_auto_pick_default_target(actor, scfg)
@@ -389,19 +501,31 @@ func _rebuild_skill_bar(actor) -> void:
 		)
 		skill_bar.add_child(btn)
 
+	# Consumable Items Button (金創藥 / 歸元丹)
+	var item_btn := Button.new()
+	item_btn.text = "道具"
+	item_btn.custom_minimum_size = Vector2(118, 96)
+	item_btn.add_theme_font_size_override("font_size", 22)
+	item_btn.theme_type_variation = &"JadeActionButton"
+	item_btn.pressed.connect(func():
+		_play_sfx("ui", "click")
+		_toggle_item_picker(actor)
+	)
+	skill_bar.add_child(item_btn)
+
 	var confirm_btn := Button.new()
 	confirm_btn.text = "確認出手"
-	confirm_btn.custom_minimum_size = Vector2(170, 96)
-	confirm_btn.add_theme_font_size_override("font_size", 24)
-	confirm_btn.modulate = Color("#98c379")
+	confirm_btn.custom_minimum_size = Vector2(160, 96)
+	confirm_btn.add_theme_font_size_override("font_size", 23)
+	confirm_btn.theme_type_variation = &"PrimaryGoldButton"
 	confirm_btn.pressed.connect(_confirm_current_actor_command)
 	skill_bar.add_child(confirm_btn)
 
 	var escape_btn := Button.new()
 	escape_btn.text = "逃跑"
-	escape_btn.custom_minimum_size = Vector2(126, 96)
-	escape_btn.add_theme_font_size_override("font_size", 24)
-	escape_btn.modulate = Color("#e06c75")
+	escape_btn.custom_minimum_size = Vector2(116, 96)
+	escape_btn.add_theme_font_size_override("font_size", 22)
+	escape_btn.theme_type_variation = &"CrimsonDangerButton"
 	escape_btn.pressed.connect(func():
 		_play_sfx("ui", "click")
 		engine.submit_player_command(BattleModels.BattleCommand.make(actor.instance_id, "sk_defend", actor.instance_id, true))
@@ -409,6 +533,52 @@ func _rebuild_skill_bar(actor) -> void:
 		_prompt_current_actor()
 	)
 	skill_bar.add_child(escape_btn)
+
+
+func _toggle_item_picker(actor) -> void:
+	if item_picker_bar == null:
+		return
+	item_picker_bar.visible = not item_picker_bar.visible
+	if not item_picker_bar.visible:
+		return
+	for c in item_picker_bar.get_children():
+		c.queue_free()
+
+	var usable: Array = engine.get_usable_battle_items()
+	for u_item in usable:
+		var iid: String = str(u_item["item_id"])
+		var avail: int = int(u_item["available"])
+		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(220, 82)
+		btn.add_theme_font_size_override("font_size", 20)
+		btn.text = "%s（剩餘 %d）" % [str(u_item["name"]), avail]
+		btn.disabled = avail <= 0
+		btn.modulate = Color("#7bed9f") if str(u_item["effect_type"]) == "heal_hp" else Color("#61afef")
+		btn.pressed.connect(func():
+			_play_sfx("ui", "click")
+			selected_item_id = iid
+			tooltip_label.text = "已選道具【%s】：%s（請點選己方隊友或直接按「確認出手」）" % [str(u_item["name"]), str(u_item["description"])]
+			_auto_pick_best_item_ally(str(u_item["effect_type"]), actor)
+			_refresh_all_rigs()
+		)
+		item_picker_bar.add_child(btn)
+
+
+func _auto_pick_best_item_ally(effect_type: String, fallback_actor) -> void:
+	var allies: Array = engine.get_living_units_by_team("player")
+	if allies.is_empty():
+		selected_target_id = fallback_actor.instance_id
+		return
+	var best = allies[0]
+	for al in allies:
+		if effect_type == "heal_mp":
+			var r_al: float = float(al.mp) / maxf(1.0, float(al.max_mp))
+			var r_best: float = float(best.mp) / maxf(1.0, float(best.max_mp))
+			if r_al < r_best:
+				best = al
+		elif al.hp_ratio() < best.hp_ratio():
+			best = al
+	selected_target_id = best.instance_id
 
 
 func _show_skill_info(scfg: Dictionary, check: Dictionary) -> void:
@@ -447,7 +617,10 @@ func _confirm_current_actor_command() -> void:
 		return
 	_play_sfx("ui", "click")
 	var actor = active_player_actors[current_actor_index]
-	engine.submit_player_command(BattleModels.BattleCommand.make(actor.instance_id, selected_skill_id, selected_target_id))
+	if selected_item_id != "":
+		engine.submit_player_command(BattleModels.BattleCommand.make_item(actor.instance_id, selected_item_id, selected_target_id))
+	else:
+		engine.submit_player_command(BattleModels.BattleCommand.make(actor.instance_id, selected_skill_id, selected_target_id))
 	current_actor_index += 1
 	_prompt_current_actor()
 
@@ -456,6 +629,8 @@ func _on_auto_round_pressed() -> void:
 	if is_playing_events or engine == null or engine.outcome != "ongoing":
 		return
 	_play_sfx("ui", "click")
+	if item_picker_bar != null:
+		item_picker_bar.visible = false
 	_run_round_execution(true)
 
 
@@ -478,12 +653,11 @@ func _play_event_queue(events: Array) -> void:
 		var ev: Dictionary = events[idx]
 		var etype: String = str(ev.get("type", ""))
 		if etype == "action_start":
-			# Group this action's immediate result events so OnHitPoint triggers them in sync!
 			var sub_events: Array = []
 			var j: int = idx + 1
 			while j < events.size():
 				var nt: String = str(events[j].get("type", ""))
-				if nt in ["damage", "heal", "buff_applied", "seal_resisted", "unit_died", "counter_triggered"]:
+				if nt in ["damage", "heal", "cleanse", "item_used", "buff_applied", "seal_resisted", "seal_immune", "unit_died", "counter_triggered"]:
 					sub_events.append(events[j])
 					j += 1
 				else:
@@ -500,27 +674,31 @@ func _choreograph_action(start_ev: Dictionary, sub_events: Array) -> void:
 	var actor_id: String = str(start_ev.get("actor_id", ""))
 	var skill_id: String = str(start_ev.get("skill_id", "sk_basic_attack"))
 	var scfg: Dictionary = config_repo.get_skill(skill_id)
-	var category: String = str(scfg.get("category", "physical"))
+	var category: String = "item" if skill_id == "__item__" else str(scfg.get("category", "physical"))
 	var target_ids: Array = start_ev.get("target_ids", [])
 
+	acting_unit_id = actor_id
+	_refresh_turn_order_bar()
+
 	var rtag: String = "【反擊】" if bool(start_ev.get("is_reaction", false)) else ""
-	_append_log("%s[b]%s[/b] 施放 [color=#e5c07b]%s[/color]" % [rtag, str(start_ev.get("actor_name", "")), str(start_ev.get("skill_name", ""))])
+	_append_log("%s[b]%s[/b] %s" % [rtag, str(start_ev.get("actor_name", "")), str(start_ev.get("skill_name", ""))])
 
 	var actor_rig = unit_rigs.get(actor_id, null)
 	if actor_rig == null:
-		_dispatch_impact_events(sub_events)
+		_dispatch_impact_events(sub_events, category, null)
 		return
 
 	if skill_id == "sk_defend":
 		actor_rig.set_state("Defend")
 		_play_sfx("ui", "click")
-		_dispatch_impact_events(sub_events)
+		vfx_pool.spawn_vfx(actor_rig.position, "buff", speed_mult)
+		_dispatch_impact_events(sub_events, "buff", actor_rig)
 		await get_tree().create_timer(0.24 / speed_mult).timeout
 		return
 
 	var primary_target_rig = unit_rigs.get(str(target_ids[0]), null) if not target_ids.is_empty() else null
 
-	# 1. Melee physical attacks dash forward in 2.5D space before Attack
+	# Melee physical attacks dash forward in 2.5D space
 	var did_dash: bool = false
 	if category == "physical" and primary_target_rig != null and primary_target_rig != actor_rig:
 		var approach_offset := Vector2(110, 26) if actor_rig.home_position.x > primary_target_rig.home_position.x else Vector2(-110, -26)
@@ -528,19 +706,17 @@ func _choreograph_action(start_ev: Dictionary, sub_events: Array) -> void:
 		await actor_rig.on_action_complete
 		did_dash = true
 
-	# 2. Play Attack or Cast and synchronize impact precisely with OnHitPoint
 	var action_state: String = "Attack" if category == "physical" else "Cast"
-	if action_state == "Cast":
+	if action_state == "Cast" and category != "item":
 		_play_sfx("combat", "cast")
 
 	var impact_handler := func(_rid: String):
-		_dispatch_impact_events(sub_events)
+		_dispatch_impact_events(sub_events, category, actor_rig)
 
 	actor_rig.on_hit_point.connect(impact_handler, CONNECT_ONE_SHOT)
 	actor_rig.set_state(action_state)
 	await actor_rig.on_action_complete
 
-	# 3. Dash back to formation home slot
 	if did_dash and not actor_rig.is_dead:
 		actor_rig.start_dash_to(actor_rig.home_position, 0.20)
 		await actor_rig.on_action_complete
@@ -548,10 +724,13 @@ func _choreograph_action(start_ev: Dictionary, sub_events: Array) -> void:
 	if not actor_rig.is_dead:
 		actor_rig.set_state("BattleIdle")
 	_refresh_all_rigs()
+	_refresh_turn_order_bar()
 
 
-func _dispatch_impact_events(sub_events: Array) -> void:
+func _dispatch_impact_events(sub_events: Array, category: String, actor_rig) -> void:
 	var shook: bool = false
+	var applied_hit_stop: bool = false
+
 	for ev in sub_events:
 		var etype: String = str(ev.get("type", ""))
 		var tid: String = str(ev.get("target_id", ""))
@@ -559,33 +738,63 @@ func _dispatch_impact_events(sub_events: Array) -> void:
 		var pop_pos: Vector2 = trig.position if trig != null else Vector2(960, 520)
 
 		match etype:
+			"cleanse":
+				_append_log("  -> %s [color=#7bed9f]淨化了 %d 項異常狀態![/color]" % [str(ev.get("target_name", "")), int(ev.get("removed", 0))])
+				floating_pool.spawn_text(pop_pos, "淨化!", "buff", speed_mult)
 			"damage":
 				var amt: int = int(ev.get("amount", 0))
 				var crit: bool = bool(ev.get("is_crit", false))
 				var crit_str: String = " [color=#ff6b6b]暴擊![/color]" if crit else ""
 				_append_log("  -> %s 受到 [color=#e06c75]%d[/color] 點傷害%s" % [str(ev.get("target_name", "")), amt, crit_str])
 				floating_pool.spawn_text(pop_pos, ("暴擊 -%d!" % amt) if crit else ("-%d" % amt), "crit" if crit else "damage", speed_mult)
+				var vfx_style: String = "crit" if crit else ("magic" if category == "magic" else "slash")
+				vfx_pool.spawn_vfx(pop_pos, vfx_style, speed_mult)
 				_play_sfx("combat", "crit" if crit else "hit")
 				if trig != null and not trig.is_dead:
 					trig.set_state("Hit")
+				# Hit-Stop impact freeze on physical or crit impacts (scaled safely by speed_mult)
+				if not applied_hit_stop and (crit or category == "physical"):
+					applied_hit_stop = true
+					var hs_dur: float = (HIT_STOP_CRIT if crit else HIT_STOP_NORMAL) / maxf(1.0, speed_mult)
+					if actor_rig != null:
+						actor_rig.apply_hit_stop(hs_dur)
+					if trig != null:
+						trig.apply_hit_stop(hs_dur)
 				if not shook:
 					shook = true
-					_trigger_stage_shake(10.0 if crit else 5.0)
+					_trigger_stage_shake(12.0 if crit else 5.5)
 			"heal":
 				var hamt: int = int(ev.get("amount", 0))
 				_append_log("  -> %s 恢復 [color=#98c379]%d[/color] 點氣血" % [str(ev.get("target_name", "")), hamt])
-				floating_pool.spawn_text(pop_pos, "+%d" % hamt, "heal", speed_mult)
+				floating_pool.spawn_text(pop_pos, "+%d HP" % hamt, "heal", speed_mult)
+				vfx_pool.spawn_vfx(pop_pos, "heal", speed_mult)
 				_play_sfx("combat", "heal")
+			"item_used":
+				var iamt: int = int(ev.get("amount", 0))
+				var is_mp: bool = str(ev.get("effect_type", "heal_hp")) == "heal_mp"
+				var unit_lbl: String = "法力" if is_mp else "氣血"
+				_append_log("  -> %s 服用【%s】恢復 [color=%s]%d[/color] 點%s" % [
+					str(ev.get("target_name", "")), str(ev.get("item_name", "")),
+					"#61afef" if is_mp else "#98c379", iamt, unit_lbl
+				])
+				floating_pool.spawn_text(pop_pos, ("+%d MP" if is_mp else "+%d HP") % iamt, "buff" if is_mp else "heal", speed_mult)
+				vfx_pool.spawn_vfx(pop_pos, "item", speed_mult)
+				_play_sfx("combat", "item")
 			"buff_applied":
 				var bname: String = str(ev.get("buff_name", ""))
 				_append_log("  -> %s 獲得【%s】(%d 回合)" % [str(ev.get("target_name", "")), bname, int(ev.get("duration", 1))])
 				var is_seal: bool = str(ev.get("buff_id", "")) == "buff_mind_seal"
 				floating_pool.spawn_text(pop_pos, bname, "seal" if is_seal else "buff", speed_mult)
+				vfx_pool.spawn_vfx(pop_pos, "seal" if is_seal else "buff", speed_mult)
 				if is_seal:
 					_play_sfx("combat", "seal")
 			"seal_resisted":
 				_append_log("  -> %s 抵抗了封印！" % str(ev.get("target_name", "")))
 				floating_pool.spawn_text(pop_pos, "抵抗!", "seal", speed_mult)
+			"seal_immune":
+				_append_log("  -> [color=#f0c975]%s 免疫封印控制！[/color]" % str(ev.get("target_name", "")))
+				floating_pool.spawn_text(pop_pos, "封印免疫!", "buff", speed_mult)
+				vfx_pool.spawn_vfx(pop_pos, "buff", speed_mult)
 			"counter_triggered":
 				_append_log("  [color=#e5c07b]%s 觸發反震反擊！[/color]" % str(ev.get("actor_name", "")))
 			"unit_died":
@@ -603,9 +812,13 @@ func _handle_standalone_event(ev: Dictionary) -> void:
 	var pop_pos: Vector2 = trig.position if trig != null else Vector2(960, 520)
 
 	match etype:
+		"formation_clash":
+			_append_log("[color=#ffe599]%s[/color]" % str(ev.get("summary", "")))
 		"round_start":
+			acting_unit_id = ""
 			_append_log("
 [color=#61afef]--- 第 %d 回合 ---[/color]" % int(ev.get("round", 1)))
+			_refresh_turn_order_bar()
 		"action_blocked":
 			var arig = unit_rigs.get(str(ev.get("actor_id", "")), null)
 			var apos: Vector2 = arig.position if arig != null else Vector2(960, 520)
@@ -621,6 +834,7 @@ func _handle_standalone_event(ev: Dictionary) -> void:
 			var hamt: int = int(ev.get("amount", 0))
 			_append_log("  [回春] %s 恢復 %d 點氣血" % [str(ev.get("target_name", "")), hamt])
 			floating_pool.spawn_text(pop_pos, "+%d" % hamt, "heal", speed_mult)
+			vfx_pool.spawn_vfx(pop_pos, "heal", speed_mult)
 			await get_tree().create_timer(0.20 / speed_mult).timeout
 		"unit_died":
 			_append_log("  [color=#be5046]%s 倒地退場！[/color]" % str(ev.get("target_name", "")))

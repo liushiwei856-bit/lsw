@@ -2,7 +2,7 @@ extends RefCounted
 
 # 跨平台資源載入器：支援貼圖快取、2.5D 可行走遮罩採樣、4 幀水平圖集切幀、缺檔自動降級與場景切換快取釋放
 
-const FRAME_SIZE := Vector2i(128, 128)
+const FRAME_SIZE := Vector2i(256, 256)
 const STRIP_FRAMES := 4
 
 const RIG_STATES: Array = [

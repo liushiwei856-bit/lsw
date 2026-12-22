@@ -58,15 +58,21 @@ var _dash_from: Vector2 = Vector2.ZERO
 var _dash_to: Vector2 = Vector2.ZERO
 var _dash_elapsed: float = 0.0
 var _dash_duration: float = 0.24
+var _hit_stop_remaining: float = 0.0
 
 var _ring_node: Polygon2D = null
 var _sprite: AnimatedSprite2D = null
 var _ui_holder: Node2D = null
 var _name_label: Label = null
+var _hp_frame: ColorRect = null
 var _hp_bg: ColorRect = null
 var _hp_fill: ColorRect = null
+var _hp_shine: ColorRect = null
+var _mp_frame: ColorRect = null
 var _mp_bg: ColorRect = null
 var _mp_fill: ColorRect = null
+var _sp_bg: ColorRect = null
+var _sp_fill: ColorRect = null
 var _buff_label: Label = null
 var _hit_btn: Button = null
 
@@ -97,16 +103,16 @@ func _build_nodes_if_needed(show_battle_hud: bool) -> void:
 	_ring_node.visible = false
 	add_child(_ring_node)
 
-	# Bottom-Center pivoted AnimatedSprite2D (128x128 frame with feet at y=116 -> offset y=-54)
+	# Bottom-Center pivoted AnimatedSprite2D (256x256 HD frame with feet at y=235 -> offset y=-107)
 	_sprite = AnimatedSprite2D.new()
 	_sprite.centered = true
-	_sprite.offset = Vector2(0, -54)
-	_sprite.scale = Vector2(1.18, 1.18)
+	_sprite.offset = Vector2(0, -107)
+	_sprite.scale = Vector2(0.76, 0.76)
 	add_child(_sprite)
 
 	# World-space HUD above head
 	_ui_holder = Node2D.new()
-	_ui_holder.position = Vector2(0, -142)
+	_ui_holder.position = Vector2(0, -176)
 	add_child(_ui_holder)
 
 	_name_label = Label.new()
@@ -114,58 +120,129 @@ func _build_nodes_if_needed(show_battle_hud: bool) -> void:
 	_name_label.custom_minimum_size = Vector2(168, 24)
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name_label.add_theme_font_size_override("font_size", 20)
+	_name_label.add_theme_color_override("font_color", Color("#f7ebd0"))
+	_name_label.add_theme_constant_override("outline_size", 4)
+	_name_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.09, 0.95))
 	_ui_holder.add_child(_name_label)
 
 	if show_battle_hud:
+		# Gilded outer frame + dark ink track + jade/amber/crimson HP fill + top specular shine
+		_hp_frame = ColorRect.new()
+		_hp_frame.position = Vector2(-58, 2)
+		_hp_frame.size = Vector2(116, 15)
+		_hp_frame.color = Color("#d4aa58")
+		_hp_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ui_holder.add_child(_hp_frame)
+
 		_hp_bg = ColorRect.new()
-		_hp_bg.position = Vector2(-54, 4)
-		_hp_bg.size = Vector2(108, 10)
-		_hp_bg.color = Color(0.12, 0.12, 0.16, 0.9)
+		_hp_bg.position = Vector2(-56, 4)
+		_hp_bg.size = Vector2(112, 11)
+		_hp_bg.color = Color(0.07, 0.09, 0.13, 0.95)
 		_hp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_ui_holder.add_child(_hp_bg)
 
 		_hp_fill = ColorRect.new()
-		_hp_fill.position = Vector2(-54, 4)
-		_hp_fill.size = Vector2(108, 10)
-		_hp_fill.color = Color("#58c472")
+		_hp_fill.position = Vector2(-56, 4)
+		_hp_fill.size = Vector2(112, 11)
+		_hp_fill.color = Color("#42c67c")
 		_hp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_ui_holder.add_child(_hp_fill)
 
+		_hp_shine = ColorRect.new()
+		_hp_shine.position = Vector2(-56, 4)
+		_hp_shine.size = Vector2(112, 3)
+		_hp_shine.color = Color(1.0, 0.98, 0.88, 0.32)
+		_hp_shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ui_holder.add_child(_hp_shine)
+
+		_mp_frame = ColorRect.new()
+		_mp_frame.position = Vector2(-58, 18)
+		_mp_frame.size = Vector2(116, 9)
+		_mp_frame.color = Color("#9b7c42")
+		_mp_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ui_holder.add_child(_mp_frame)
+
 		_mp_bg = ColorRect.new()
-		_mp_bg.position = Vector2(-54, 16)
-		_mp_bg.size = Vector2(108, 6)
-		_mp_bg.color = Color(0.12, 0.12, 0.16, 0.85)
+		_mp_bg.position = Vector2(-56, 19)
+		_mp_bg.size = Vector2(112, 7)
+		_mp_bg.color = Color(0.07, 0.09, 0.13, 0.92)
 		_mp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_ui_holder.add_child(_mp_bg)
 
 		_mp_fill = ColorRect.new()
-		_mp_fill.position = Vector2(-54, 16)
-		_mp_fill.size = Vector2(108, 6)
-		_mp_fill.color = Color("#4ea8de")
+		_mp_fill.position = Vector2(-56, 19)
+		_mp_fill.size = Vector2(112, 7)
+		_mp_fill.color = Color("#3e9de8")
 		_mp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_ui_holder.add_child(_mp_fill)
+
+		_sp_bg = ColorRect.new()
+		_sp_bg.position = Vector2(-56, 28)
+		_sp_bg.size = Vector2(112, 5)
+		_sp_bg.color = Color(0.10, 0.08, 0.06, 0.88)
+		_sp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_sp_bg.visible = false
+		_ui_holder.add_child(_sp_bg)
+
+		_sp_fill = ColorRect.new()
+		_sp_fill.position = Vector2(-56, 28)
+		_sp_fill.size = Vector2(37, 5)
+		_sp_fill.color = Color("#f2a93b")
+		_sp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_sp_fill.visible = false
+		_ui_holder.add_child(_sp_fill)
 
 		_buff_label = Label.new()
 		_buff_label.position = Vector2(-90, -44)
 		_buff_label.custom_minimum_size = Vector2(180, 22)
 		_buff_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_buff_label.add_theme_font_size_override("font_size", 16)
-		_buff_label.modulate = Color("#f0c975")
+		_buff_label.add_theme_color_override("font_color", Color("#ffe599"))
+		_buff_label.add_theme_constant_override("outline_size", 4)
+		_buff_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.09, 0.95))
 		_ui_holder.add_child(_buff_label)
 
 		# Generous mobile-friendly transparent click/tap target (>= 124x144 px)
 		_hit_btn = Button.new()
 		_hit_btn.flat = true
-		_hit_btn.position = Vector2(-62, -132)
-		_hit_btn.size = Vector2(124, 144)
+		_hit_btn.position = Vector2(-72, -168)
+		_hit_btn.size = Vector2(144, 176)
 		_hit_btn.focus_mode = Control.FOCUS_NONE
 		_hit_btn.pressed.connect(func(): rig_clicked.emit(rig_id))
 		add_child(_hit_btn)
 
 
+func set_battle_bars_visible(flag: bool) -> void:
+	if _hp_frame != null:
+		_hp_frame.visible = flag
+	if _hp_bg != null:
+		_hp_bg.visible = flag
+		_hp_fill.visible = flag
+	if _hp_shine != null:
+		_hp_shine.visible = flag
+	if _mp_frame != null:
+		_mp_frame.visible = flag
+	if _mp_bg != null:
+		_mp_bg.visible = flag
+		_mp_fill.visible = flag
+	if _sp_bg != null:
+		_sp_bg.visible = flag and _sp_bg.visible
+		_sp_fill.visible = flag and _sp_fill.visible
+
+
 func set_facing_left(face_left: bool) -> void:
 	if _sprite != null:
 		_sprite.flip_h = face_left
+
+
+func apply_hit_stop(duration: float = 0.07) -> void:
+	_hit_stop_remaining = maxf(_hit_stop_remaining, clampf(duration, 0.0, 0.20))
+	if _sprite != null:
+		_sprite.pause()
+
+
+func is_in_hit_stop() -> bool:
+	return _hit_stop_remaining > 0.0
 
 
 func set_speed_multiplier(mult: float) -> void:
@@ -188,14 +265,27 @@ func set_highlight(mode: String) -> void:
 			_ring_node.visible = false
 
 
+func update_sp_bar(sp: int, max_sp: int, show_bar: bool = true) -> void:
+	if _sp_bg == null or _sp_fill == null:
+		return
+	_sp_bg.visible = show_bar
+	_sp_fill.visible = show_bar
+	if show_bar:
+		var r: float = clampf(float(sp) / maxf(1.0, float(max_sp)), 0.0, 1.0)
+		_sp_fill.size.x = 112.0 * r
+		_sp_fill.color = Color("#ff7847") if r >= 0.80 else Color("#f2a93b")
+
+
 func update_bars(hp: int, max_hp: int, mp: int, max_mp: int, buff_summary: String = "") -> void:
 	var hp_r: float = clampf(float(hp) / maxf(1.0, float(max_hp)), 0.0, 1.0)
 	var mp_r: float = clampf(float(mp) / maxf(1.0, float(max_mp)), 0.0, 1.0)
 	if _hp_fill != null:
-		_hp_fill.size.x = 108.0 * hp_r
-		_hp_fill.color = Color("#58c472") if hp_r > 0.45 else (Color("#e5c07b") if hp_r > 0.2 else Color("#e06c75"))
+		_hp_fill.size.x = 112.0 * hp_r
+		_hp_fill.color = Color("#42c67c") if hp_r > 0.45 else (Color("#e8b84b") if hp_r > 0.2 else Color("#e05660"))
+	if _hp_shine != null:
+		_hp_shine.size.x = 112.0 * hp_r
 	if _mp_fill != null:
-		_mp_fill.size.x = 108.0 * mp_r
+		_mp_fill.size.x = 112.0 * mp_r
 	if _buff_label != null:
 		_buff_label.text = buff_summary
 	is_dead = hp <= 0
@@ -261,6 +351,11 @@ func _process(delta: float) -> void:
 
 
 func advance_state(delta: float) -> void:
+	if _hit_stop_remaining > 0.0:
+		_hit_stop_remaining = maxf(0.0, _hit_stop_remaining - maxf(0.0, delta))
+		if _hit_stop_remaining <= 0.0 and _sprite != null:
+			_sprite.play()
+		return
 	var scaled_dt: float = maxf(0.0, delta) * speed_mult
 
 	if _dash_active:

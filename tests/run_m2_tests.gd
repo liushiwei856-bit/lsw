@@ -169,7 +169,7 @@ func _test_save_v2_to_v3_migration() -> void:
 	var res: Dictionary = ser.deserialize_and_migrate(JSON.stringify(legacy_v2))
 	_assert(bool(res.get("ok", false)), "v2 save must migrate cleanly to v3")
 	var d: Dictionary = res["data"]
-	_assert(int(d.get("schema_version", 0)) == 3, "Migrated schema_version must equal 3")
+	_assert(int(d.get("schema_version", 0)) == SaveSerializer.CURRENT_SCHEMA_VERSION, "Migrated schema_version must reach CURRENT_SCHEMA_VERSION")
 	var pet0: Dictionary = d["pets"][0]
 	_assert(int(pet0["aptitudes"]["atk"]) == 1480, "Migrated v2 pet must preserve aptitude_atk=1480")
 	_assert(bool(pet0.get("is_active_battle_pet", false)), "Migrated v2 primary pet must be marked active")

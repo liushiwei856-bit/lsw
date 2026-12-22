@@ -2,6 +2,7 @@ extends Control
 
 signal closed()
 signal save_dirty()
+signal pet_washed()
 
 const PetCultivationSystem = preload("res://src/core/pet_cultivation_system.gd")
 const PetStatCalculator = preload("res://src/core/pet_stat_calculator.gd")
@@ -92,7 +93,7 @@ func _build_ui() -> void:
 	btn_close.text = "返回地圖"
 	btn_close.custom_minimum_size = Vector2(160, 96)
 	btn_close.add_theme_font_size_override("font_size", 24)
-	btn_close.modulate = Color("#e06c75")
+	btn_close.theme_type_variation = &"CrimsonDangerButton"
 	btn_close.pressed.connect(func(): closed.emit())
 	header.add_child(btn_close)
 
@@ -146,7 +147,7 @@ func _build_ui() -> void:
 	btn_set_active.text = "設為出戰召喚獸"
 	btn_set_active.custom_minimum_size = Vector2(220, 96)
 	btn_set_active.add_theme_font_size_override("font_size", 24)
-	btn_set_active.modulate = Color("#98c379")
+	btn_set_active.theme_type_variation = &"JadeActionButton"
 	btn_set_active.pressed.connect(_on_set_active_pet)
 	mid_vbox.add_child(btn_set_active)
 
@@ -161,6 +162,7 @@ func _build_ui() -> void:
 
 	# Action 1: 金柳露洗煉
 	var btn_wash = Button.new()
+	btn_wash.theme_type_variation = &"PrimaryGoldButton"
 	btn_wash.text = "1. 金柳露洗煉（消耗 1 金柳露，10 抽必出珍品）"
 	btn_wash.custom_minimum_size = Vector2(0, 96)
 	btn_wash.add_theme_font_size_override("font_size", 22)
@@ -215,7 +217,7 @@ func _build_ui() -> void:
 	btn_fuse.text = "執行雙寵合寵（消耗主寵與副寵）"
 	btn_fuse.custom_minimum_size = Vector2(0, 96)
 	btn_fuse.add_theme_font_size_override("font_size", 22)
-	btn_fuse.modulate = Color("#c678dd")
+	btn_fuse.theme_type_variation = &"PrimaryGoldButton"
 	btn_fuse.pressed.connect(_on_fuse_pets)
 	right_vbox.add_child(btn_fuse)
 
@@ -465,6 +467,7 @@ func _on_wash_pet() -> void:
 	pets[selected_pet_index] = res["pet"]
 	var flags: Dictionary = save_data["world_flags"]
 	flags["total_washes"] = int(flags.get("total_washes", 0)) + 1
+	pet_washed.emit()
 
 	var p_new: Dictionary = res["pet"]
 	var pity_tag: String = " [color=#f0c975]【觸發 10 抽珍品保底!】[/color]" if bool(res.get("pity_triggered", false)) else (" [color=#98c379]【歐氣珍品!】[/color]" if bool(res.get("is_high_tier", false)) else "")

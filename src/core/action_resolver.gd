@@ -23,9 +23,14 @@ func compute_damage(caster, target, skill_mult: float, category: String, buff_sy
 	var is_crit: bool = rng.randf_unit() < caster.crit_rate
 	var crit_mult: float = CRIT_MULTIPLIER if is_crit else 1.0
 	var mitigation_mult: float = buff_system.get_damage_taken_multiplier(target)
+	if category == "magic":
+		mitigation_mult *= buff_system.get_magic_damage_taken_multiplier(target)
 	var variance: float = rng.randf_between(VARIANCE_MIN, VARIANCE_MAX)
 
-	var final_val: int = maxi(1, int(floor(raw_damage * crit_mult * mitigation_mult * variance)))
+	var form_mult: float = clampf(float(caster.formation_dmg_mult) * float(target.formation_taken_mult), 0.30, 2.50)
+	var target_cult_mit: float = float(target.cult_phys_taken_mult) if category == "physical" else float(target.cult_magic_taken_mult)
+	var cult_mult: float = clampf(float(caster.cult_dmg_mult) * target_cult_mit, 0.35, 2.50)
+	var final_val: int = maxi(1, int(floor(raw_damage * crit_mult * form_mult * cult_mult * mitigation_mult * variance)))
 	return {
 		"damage": final_val,
 		"is_crit": is_crit

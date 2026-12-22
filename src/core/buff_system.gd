@@ -79,6 +79,27 @@ func get_damage_taken_multiplier(unit) -> float:
 	return clampf(mult, 0.2, 2.5)
 
 
+func get_magic_damage_taken_multiplier(unit) -> float:
+	var mult: float = 1.0
+	for b in unit.buffs:
+		mult *= float(b.magic_damage_taken_mult)
+	return clampf(mult, 0.25, 2.5)
+
+
+func cleanse_debuffs(unit) -> int:
+	if unit == null:
+		return 0
+	var kept: Array = []
+	var removed: int = 0
+	for b in unit.buffs:
+		if b.buff_type == "debuff" and b.dispelable:
+			removed += 1
+		else:
+			kept.append(b)
+	unit.buffs = kept
+	return removed
+
+
 func get_counter_chance(unit) -> float:
 	var chance: float = 0.0
 	for b in unit.buffs:

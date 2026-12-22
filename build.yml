@@ -1,0 +1,192 @@
+name: Build Cross-Platform Turn-Based RPG
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+
+env:
+  GODOT_VERSION: "4.7.2"
+  EXPORT_NAME: "turn_based_rpg"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-core:
+    name: Headless Core & 200-Battle Stress Verification
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Import project resources
+        run: godot --headless --import
+
+      - name: Run M1 regression headless tests
+        run: godot --headless --script res://tests/run_m1_tests.gd
+
+      - name: Run M2 pet cultivation headless tests
+        run: godot --headless --script res://tests/run_m2_tests.gd
+
+      - name: Run M2b 2.5D art, rig and audio pipeline tests
+        run: godot --headless --script res://tests/run_m2b_tests.gd
+
+      - name: Run M3a hero stats and equipment crafting tests
+        run: godot --headless --script res://tests/run_m3_tests.gd
+
+      - name: Run M3b multi-map, quest and boss difficulty tests
+        run: godot --headless --script res://tests/run_m3b_tests.gd
+
+      - name: Run M4 Beta polish, combat items, VFX/Hit-Stop & 200-battle stress tests
+        run: godot --headless --script res://tests/run_m4_tests.gd
+
+      - name: Run M4b Guoman Ink-Jade UI theme skin tests
+        run: godot --headless --script res://tests/run_m4b_tests.gd
+
+      - name: Run M5 5v5 formations and Dayan Pagoda endless tower tests
+        run: godot --headless --script res://tests/run_m5_tests.gd
+
+      - name: Run M6b gem synthesis, socketing and cultivation tests
+        run: godot --headless --script res://tests/run_m6b_tests.gd
+
+      - name: Run M6a rage/SP, equipment stunts and 6-choose-4 party tests
+        run: godot --headless --script res://tests/run_m6a_tests.gd
+
+      - name: Run M7 world expansion, mythical pets and chests tests
+        run: godot --headless --script res://tests/run_m7_tests.gd
+
+      - name: Run M8 multi-wave dungeons, 12 Earthly Stars and achievements tests
+        run: godot --headless --script res://tests/run_m8_tests.gd
+
+      - name: Run M9 10-map world and 12-pet classic roster tests
+        run: godot --headless --script res://tests/run_m9_tests.gd
+
+      - name: Run M10a 4x chunked maps, A* minimap and random encounter tests
+        run: godot --headless --script res://tests/run_m10a_tests.gd
+          godot --headless --path . --script tests/run_m10b_tests.gd
+
+  export-windows:
+    name: Windows (.exe)
+    needs: [ verify-core ]
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Godot export templates
+        run: |
+          mkdir -p "$HOME/.local/share/godot/export_templates" "$HOME/.config/godot"
+          if [ -d "/root/.local/share/godot/export_templates" ] && [ "$HOME" != "/root" ]; then
+            cp -rn /root/.local/share/godot/export_templates/* "$HOME/.local/share/godot/export_templates/" || true
+          fi
+          if [ -d "/root/.config/godot" ] && [ "$HOME" != "/root" ]; then
+            cp -rn /root/.config/godot/* "$HOME/.config/godot/" || true
+          fi
+
+      - name: Import project resources
+        run: godot --headless --import
+
+      - name: Create output directory
+        run: mkdir -p build/windows
+
+      - name: Export Windows EXE
+        run: godot --headless --verbose --export-release "Windows Desktop" "build/windows/${{ env.EXPORT_NAME }}.exe"
+
+      - name: Verify Windows output exists
+        run: test -s "build/windows/${{ env.EXPORT_NAME }}.exe"
+
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: build/windows/
+          retention-days: 14
+
+  export-android:
+    name: Android (.apk)
+    needs: [ verify-core ]
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Godot export templates
+        run: |
+          mkdir -p "$HOME/.local/share/godot/export_templates" "$HOME/.config/godot"
+          if [ -d "/root/.local/share/godot/export_templates" ] && [ "$HOME" != "/root" ]; then
+            cp -rn /root/.local/share/godot/export_templates/* "$HOME/.local/share/godot/export_templates/" || true
+          fi
+          if [ -d "/root/.config/godot" ] && [ "$HOME" != "/root" ]; then
+            cp -rn /root/.config/godot/* "$HOME/.config/godot/" || true
+          fi
+
+      - name: Import project resources
+        run: godot --headless --import
+
+      - name: Create output directory
+        run: mkdir -p build/android
+
+      - name: Export Android APK (Release if Keystore Secret configured, else Debug)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Release Keystore Secrets detected; exporting signed Release APK..."
+            echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/release.keystore"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$KEY_ALIAS"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$KEY_PASSWORD"
+            godot --headless --verbose --export-release "Android" "build/android/${{ env.EXPORT_NAME }}-release.apk"
+            test -s "build/android/${{ env.EXPORT_NAME }}-release.apk"
+          else
+            echo "No Release Keystore Secrets configured; exporting Debug APK for testing..."
+            if [ -f "/root/.android/debug.keystore" ]; then
+              cp "/root/.android/debug.keystore" "$RUNNER_TEMP/debug.keystore"
+            else
+              keytool -genkey -v -keystore "$RUNNER_TEMP/debug.keystore"                 -storepass android -alias androiddebugkey -keypass android                 -keyalg RSA -keysize 2048 -validity 10000                 -dname "CN=Android Debug,O=Android,C=US"
+            fi
+            export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/debug.keystore"
+            export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
+            export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
+            godot --headless --verbose --export-debug "Android" "build/android/${{ env.EXPORT_NAME }}.apk"
+            test -s "build/android/${{ env.EXPORT_NAME }}.apk"
+          fi
+
+      - name: Upload Android Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build/android/
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    needs: [ export-windows, export-android ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Package release assets
+        run: |
+          mkdir -p release_assets
+          cd dist/windows-exe && zip -r "../../release_assets/${{ env.EXPORT_NAME }}-windows.zip" . && cd ../..
+          cp dist/android-apk/*.apk release_assets/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release_assets/*
