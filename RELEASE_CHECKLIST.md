@@ -1,4 +1,4 @@
-# M4 Beta (v0.4.0) 正式發版檢查清單
+# M4b Xianxia UI Edition (v0.4.6) 正式發版檢查清單
 
 本清單作為 PC（Windows `.exe`）與手機（Android `.apk`）每次發版與上架前的強制驗收關卡。
 
@@ -9,6 +9,7 @@
 - [ ] `tests/run_m2b_tests.gd`：全小寫 `snake_case` 資產、PNG `<= 2048x2048`、2.5D 遮罩碰撞、`CharacterRig` 10 態與 `FloatingTextPool` / `AudioPlayer` 通過。
 - [ ] `tests/run_m3_tests.gd`：4 門派 5 屬性加點、Lv10/50/100 階段縮放與極端防崩壞、6 部位裝備 10 抽保底與 2,000 次打造蒙地卡羅通過。
 - [ ] `tests/run_m3b_tests.gd`：10 份 JSON 外鍵、3 張 2.5D 地圖連通遮罩、主線鎖鏈與日常跨日重置、多難度 Boss 控制遞減與噩夢封印免疫通過。
+- [ ] `tests/run_m4b_tests.gd`：15 張 9-Slice 鎏金墨玉 UI 貼圖、按鈕四態與語意變體、卷軸彈窗、行動條令牌、鎏金血條與 CanvasLayer 主題繼承通過。
 - [ ] `tests/run_m4_tests.gd`：行動條排序預覽、戰鬥中金創藥／歸元丹結算（含封印狀態反制）、`VfxPool` 固定容量回收、Hit-Stop 凍結恢復與 **200 場全難度無頭壓測** 零例外、零死鎖通過。
 
 ## 2. 跨平台 UI、安全區與實機手感
@@ -30,11 +31,11 @@
 
 ## 5. GitHub Actions 正式版簽名與發版程序
 
-- [ ] `export_presets.cfg` 已遞增 Android `version/code`（目前為 `6`）與 `version/name`（`0.4.0`），避免手機覆蓋安裝失敗。
+- [ ] `export_presets.cfg` 已遞增 Android `version/code`（目前為 `8`）與 `version/name`（`0.4.6`），避免手機覆蓋安裝失敗。
 - [ ] 確認 `.gitignore` 嚴格排除 `*.keystore`、`*.jks`、`.env` 與 `build/`，倉庫中零明文憑證。
 - [ ] 若要產出正式簽名 Release APK，於 GitHub 倉庫 **Settings -> Secrets and variables -> Actions** 填入：
   - `ANDROID_KEYSTORE_BASE64`（本地執行 `base64 release.keystore -w 0` 產生）
   - `ANDROID_KEY_ALIAS`
   - `ANDROID_KEY_PASSWORD`
   - （無填寫時 workflow 會自動退回產出測試用 Debug APK，便於隨時側載驗證）
-- [ ] 推送 `v0.4.0` 標籤觸發自動建立 **GitHub Release**，並實機抽測下載之 `.exe` 與 `.apk` 開機進城、打怪、養成與重開讀檔全流程。
+- [ ] 推送 `v0.4.6` 標籤觸發自動建立 **GitHub Release**，並實機抽測下載之 `.exe` 與 `.apk` 開機進城、打怪、養成與重開讀檔全流程。
