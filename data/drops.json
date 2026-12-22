@@ -1,0 +1,311 @@
+{
+  "schema_version": 5,
+  "items": [
+    {
+      "id": "item_hp_pill",
+      "name": "金創藥",
+      "category": "consumable",
+      "value": 50,
+      "battle_usable": true,
+      "effect_type": "heal_hp",
+      "effect_flat": 350,
+      "effect_percent": 0.3,
+      "target_type": "single_ally",
+      "description": "戰鬥中對己方單體使用，恢復 max(350, 30% 最大氣血)，不受封印阻擋。"
+    },
+    {
+      "id": "item_mp_pill",
+      "name": "歸元丹",
+      "category": "consumable",
+      "value": 60,
+      "battle_usable": true,
+      "effect_type": "heal_mp",
+      "effect_flat": 180,
+      "effect_percent": 0.35,
+      "target_type": "single_ally",
+      "description": "戰鬥中對己方單體使用，恢復 max(180, 35% 最大法力)，不受封印阻擋。"
+    },
+    {
+      "id": "item_pet_dew",
+      "name": "金柳露",
+      "category": "cultivation",
+      "value": 200
+    },
+    {
+      "id": "item_beast_manual",
+      "name": "獸訣殘頁",
+      "category": "cultivation",
+      "value": 300
+    },
+    {
+      "id": "item_craft_iron",
+      "name": "百煉精鐵",
+      "category": "crafting",
+      "value": 180
+    },
+    {
+      "id": "item_stat_reset",
+      "name": "洗點丹",
+      "category": "cultivation",
+      "value": 350
+    },
+    {
+      "id": "book_triple_slash",
+      "name": "獸訣·三連斬",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_storm_aoe",
+      "name": "獸訣·雷霆捲雨",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_high_crit",
+      "name": "高級必殺獸訣",
+      "category": "pet_book",
+      "value": 480
+    },
+    {
+      "id": "book_high_vanguard",
+      "name": "高級偷襲獸訣",
+      "category": "pet_book",
+      "value": 480
+    },
+    {
+      "id": "book_high_magic",
+      "name": "高級魔心獸訣",
+      "category": "pet_book",
+      "value": 480
+    },
+    {
+      "id": "book_high_swift",
+      "name": "高級敏捷獸訣",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_high_fortitude",
+      "name": "高級強身獸訣",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "book_high_iron",
+      "name": "高級防禦獸訣",
+      "category": "pet_book",
+      "value": 450
+    },
+    {
+      "id": "item_gem_pouch",
+      "name": "一級寶石袋",
+      "category": "gem_source",
+      "value": 240,
+      "description": "開啟後隨機獲得 1 顆 1 級寶石（紅瑪瑙／舍利子／月亮石／黑寶石／光芒石）。"
+    },
+    {
+      "id": "item_repel_incense",
+      "name": "攝妖香",
+      "category": "exploration",
+      "value": 120,
+      "description": "點燃後 300 步內免受等級不大於自身的野外暗雷遇敵干擾。"
+    }
+  ],
+  "drop_tables": [
+    {
+      "id": "drop_wild_patrol",
+      "exp_reward": 360,
+      "gold_min": 260,
+      "gold_max": 420,
+      "entries": [
+        {
+          "item_id": "item_hp_pill",
+          "weight": 22,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "item_mp_pill",
+          "weight": 14,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "item_pet_dew",
+          "weight": 24,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "item_craft_iron",
+          "weight": 24,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "book_high_crit",
+          "weight": 4,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_vanguard",
+          "weight": 4,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_swift",
+          "weight": 4,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_fortitude",
+          "weight": 4,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "item_gem_pouch",
+          "weight": 12,
+          "min_qty": 1,
+          "max_qty": 1
+        }
+      ]
+    },
+    {
+      "id": "drop_boss_normal",
+      "exp_reward": 750,
+      "gold_min": 550,
+      "gold_max": 820,
+      "entries": [
+        {
+          "item_id": "item_craft_iron",
+          "weight": 34,
+          "min_qty": 2,
+          "max_qty": 3
+        },
+        {
+          "item_id": "item_pet_dew",
+          "weight": 30,
+          "min_qty": 2,
+          "max_qty": 3
+        },
+        {
+          "item_id": "book_high_crit",
+          "weight": 12,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_vanguard",
+          "weight": 12,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "item_stat_reset",
+          "weight": 12,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "item_gem_pouch",
+          "weight": 18,
+          "min_qty": 1,
+          "max_qty": 2
+        }
+      ]
+    },
+    {
+      "id": "drop_boss_hard",
+      "exp_reward": 1250,
+      "gold_min": 980,
+      "gold_max": 1450,
+      "entries": [
+        {
+          "item_id": "item_craft_iron",
+          "weight": 30,
+          "min_qty": 3,
+          "max_qty": 5
+        },
+        {
+          "item_id": "item_pet_dew",
+          "weight": 26,
+          "min_qty": 3,
+          "max_qty": 4
+        },
+        {
+          "item_id": "book_high_crit",
+          "weight": 15,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_magic",
+          "weight": 15,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "book_high_iron",
+          "weight": 14,
+          "min_qty": 1,
+          "max_qty": 1
+        },
+        {
+          "item_id": "item_gem_pouch",
+          "weight": 20,
+          "min_qty": 2,
+          "max_qty": 3
+        }
+      ]
+    },
+    {
+      "id": "drop_boss_nightmare",
+      "exp_reward": 2100,
+      "gold_min": 1800,
+      "gold_max": 2500,
+      "entries": [
+        {
+          "item_id": "item_craft_iron",
+          "weight": 28,
+          "min_qty": 5,
+          "max_qty": 7
+        },
+        {
+          "item_id": "item_pet_dew",
+          "weight": 24,
+          "min_qty": 4,
+          "max_qty": 6
+        },
+        {
+          "item_id": "book_high_vanguard",
+          "weight": 16,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "book_high_crit",
+          "weight": 16,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "book_high_fortitude",
+          "weight": 16,
+          "min_qty": 1,
+          "max_qty": 2
+        },
+        {
+          "item_id": "item_gem_pouch",
+          "weight": 22,
+          "min_qty": 3,
+          "max_qty": 4
+        }
+      ]
+    }
+  ]
+}

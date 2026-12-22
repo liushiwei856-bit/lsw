@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "craft_cost_item_id": "item_craft_iron",
+    "craft_pity_threshold": 10,
+    "high_tier_quantile": 0.75,
+    "pity_stat_quantile": 0.78,
+    "blue_affix_chance": 0.22,
+    "single_green_chance": 0.45,
+    "dual_green_chance": 0.2,
+    "pity_dual_green_chance": 0.45,
+    "dismantle_refund_ratio": 0.4,
+    "max_bag_size": 60
+  },
+  "slots": [
+    {
+      "id": "weapon",
+      "name": "武器",
+      "primary_stat": "patk",
+      "secondary_stat": "matk"
+    },
+    {
+      "id": "helmet",
+      "name": "頭盔",
+      "primary_stat": "pdef",
+      "secondary_stat": "max_mp"
+    },
+    {
+      "id": "armor",
+      "name": "衣甲",
+      "primary_stat": "pdef",
+      "secondary_stat": "max_hp"
+    },
+    {
+      "id": "necklace",
+      "name": "項鍊",
+      "primary_stat": "matk",
+      "secondary_stat": "mdef"
+    },
+    {
+      "id": "belt",
+      "name": "腰帶",
+      "primary_stat": "max_hp",
+      "secondary_stat": "pdef"
+    },
+    {
+      "id": "boots",
+      "name": "鞋子",
+      "primary_stat": "speed",
+      "secondary_stat": "mdef"
+    }
+  ],
+  "tiers": [
+    {
+      "level": 30,
+      "prefix": "玄鐵",
+      "gold_cost": 300,
+      "iron_cost": 1,
+      "green_range": [
+        4,
+        10
+      ],
+      "slot_ranges": {
+        "weapon": {
+          "patk": [
+            42,
+            68
+          ],
+          "matk": [
+            18,
+            32
+          ]
+        },
+        "helmet": {
+          "pdef": [
+            22,
+            38
+          ],
+          "max_mp": [
+            35,
+            65
+          ]
+        },
+        "armor": {
+          "pdef": [
+            36,
+            62
+          ],
+          "max_hp": [
+            60,
+            110
+          ]
+        },
+        "necklace": {
+          "matk": [
+            36,
+            62
+          ],
+          "mdef": [
+            20,
+            38
+          ]
+        },
+        "belt": {
+          "max_hp": [
+            95,
+            165
+          ],
+          "pdef": [
+            16,
+            28
+          ]
+        },
+        "boots": {
+          "speed": [
+            20,
+            36
+          ],
+          "mdef": [
+            14,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "level": 50,
+      "prefix": "青龍",
+      "gold_cost": 650,
+      "iron_cost": 2,
+      "green_range": [
+        8,
+        18
+      ],
+      "slot_ranges": {
+        "weapon": {
+          "patk": [
+            75,
+            118
+          ],
+          "matk": [
+            34,
+            58
+          ]
+        },
+        "helmet": {
+          "pdef": [
+            38,
+            64
+          ],
+          "max_mp": [
+            60,
+            105
+          ]
+        },
+        "armor": {
+          "pdef": [
+            62,
+            104
+          ],
+          "max_hp": [
+            110,
+            190
+          ]
+        },
+        "necklace": {
+          "matk": [
+            65,
+            108
+          ],
+          "mdef": [
+            36,
+            64
+          ]
+        },
+        "belt": {
+          "max_hp": [
+            170,
+            290
+          ],
+          "pdef": [
+            28,
+            48
+          ]
+        },
+        "boots": {
+          "speed": [
+            34,
+            60
+          ],
+          "mdef": [
+            24,
+            44
+          ]
+        }
+      }
+    },
+    {
+      "level": 70,
+      "prefix": "太虛",
+      "gold_cost": 1200,
+      "iron_cost": 3,
+      "green_range": [
+        12,
+        26
+      ],
+      "slot_ranges": {
+        "weapon": {
+          "patk": [
+            115,
+            178
+          ],
+          "matk": [
+            52,
+            88
+          ]
+        },
+        "helmet": {
+          "pdef": [
+            58,
+            96
+          ],
+          "max_mp": [
+            90,
+            155
+          ]
+        },
+        "armor": {
+          "pdef": [
+            92,
+            152
+          ],
+          "max_hp": [
+            165,
+            285
+          ]
+        },
+        "necklace": {
+          "matk": [
+            98,
+            162
+          ],
+          "mdef": [
+            54,
+            94
+          ]
+        },
+        "belt": {
+          "max_hp": [
+            250,
+            420
+          ],
+          "pdef": [
+            42,
+            72
+          ]
+        },
+        "boots": {
+          "speed": [
+            50,
+            86
+          ],
+          "mdef": [
+            38,
+            66
+          ]
+        }
+      }
+    }
+  ],
+  "blue_affixes": [
+    {
+      "id": "affix_crit",
+      "name": "必殺",
+      "description": "藍字特效：暴擊率 +4%",
+      "allowed_slots": [
+        "weapon",
+        "helmet"
+      ],
+      "stat_bonus": {
+        "crit_flat": 0.04
+      }
+    },
+    {
+      "id": "affix_vanguard",
+      "name": "破血",
+      "description": "藍字特效：物理攻擊 +5%",
+      "allowed_slots": [
+        "weapon",
+        "armor"
+      ],
+      "stat_bonus": {
+        "patk_pct": 0.05
+      }
+    },
+    {
+      "id": "affix_arcane",
+      "name": "法連靈犀",
+      "description": "藍字特效：法術攻擊 +5%",
+      "allowed_slots": [
+        "weapon",
+        "necklace"
+      ],
+      "stat_bonus": {
+        "matk_pct": 0.05
+      }
+    },
+    {
+      "id": "affix_seal_hit",
+      "name": "笑裡封魂",
+      "description": "藍字特效：封印命中 +6",
+      "allowed_slots": [
+        "weapon",
+        "necklace",
+        "boots"
+      ],
+      "stat_bonus": {
+        "seal_hit": 6
+      }
+    },
+    {
+      "id": "affix_seal_res",
+      "name": "凝神靜氣",
+      "description": "藍字特效：封印抗性 +6",
+      "allowed_slots": [
+        "helmet",
+        "armor",
+        "belt"
+      ],
+      "stat_bonus": {
+        "seal_resist": 6
+      }
+    },
+    {
+      "id": "affix_swift",
+      "name": "神行",
+      "description": "藍字特效：速度 +12",
+      "allowed_slots": [
+        "boots",
+        "belt"
+      ],
+      "stat_bonus": {
+        "speed": 12
+      }
+    },
+    {
+      "id": "affix_bulwark",
+      "name": "憤怒護心",
+      "description": "藍字特效：氣血上限 +8%、法力 +50，且特技憤怒消耗 -20%",
+      "allowed_slots": [
+        "belt",
+        "armor",
+        "helmet"
+      ],
+      "stat_bonus": {
+        "hp_pct": 0.08,
+        "max_mp": 50
+      },
+      "rage_cost_mult": 0.8
+    },
+    {
+      "id": "affix_stunt_blood_break",
+      "name": "特技·破血狂攻",
+      "description": "解鎖裝備特技【破血狂攻】：消耗 80 憤怒對單體 2 次物理連斬",
+      "allowed_slots": [
+        "weapon",
+        "helmet"
+      ],
+      "stat_bonus": {},
+      "grant_stunt": "stunt_blood_break"
+    },
+    {
+      "id": "affix_stunt_luohan",
+      "name": "特技·羅漢金鐘",
+      "description": "解鎖裝備特技【羅漢金鐘】：消耗 150 憤怒全隊 3 回合法傷減半",
+      "allowed_slots": [
+        "necklace",
+        "armor"
+      ],
+      "stat_bonus": {},
+      "grant_stunt": "stunt_luohan"
+    },
+    {
+      "id": "affix_stunt_crystal_cleanse",
+      "name": "特技·晶清訣",
+      "description": "解鎖裝備特技【晶清訣】：消耗 150 憤怒淨化全隊異常並回血 15%",
+      "allowed_slots": [
+        "helmet",
+        "boots"
+      ],
+      "stat_bonus": {},
+      "grant_stunt": "stunt_crystal_cleanse"
+    }
+  ]
+}

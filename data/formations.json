@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "default_formation_id": "form_none",
+  "matchup_rules": {
+    "major_counter_atk_bonus": 0.1,
+    "major_counter_def_penalty": -0.1,
+    "minor_counter_atk_bonus": 0.05,
+    "minor_counter_def_penalty": -0.05
+  },
+  "formations": [
+    {
+      "id": "form_none",
+      "name": "普通陣",
+      "short_name": "普陣",
+      "description": "標準無加成陣型，不提供站位屬性增益，但會被四大進階陣法小克（5%）。",
+      "major_counters": [],
+      "minor_counters": [],
+      "slots": [
+        {
+          "slot": 0,
+          "label": "1號位（隊長）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 1,
+          "label": "2號位",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 2,
+          "label": "3號位",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 3,
+          "label": "4號位",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 4,
+          "label": "5號位（靈獸）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "form_heaven",
+      "name": "天覆陣",
+      "short_name": "天陣",
+      "description": "極致輸出爆發陣：全員傷害 +15%、速度 -10%。【大克地載陣 +10%】，【被鳥翔陣大克】。",
+      "major_counters": [
+        "form_earth"
+      ],
+      "minor_counters": [
+        "form_none"
+      ],
+      "slots": [
+        {
+          "slot": 0,
+          "label": "天樞位（傷害+15% / 速-10%）",
+          "dmg_pct": 0.15,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": -0.1,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 1,
+          "label": "天璇位（傷害+15% / 速-10%）",
+          "dmg_pct": 0.15,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": -0.1,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 2,
+          "label": "天璣位（傷害+15% / 速-10%）",
+          "dmg_pct": 0.15,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": -0.1,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 3,
+          "label": "天權位（傷害+15% / 速-10%）",
+          "dmg_pct": 0.15,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": -0.1,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 4,
+          "label": "玉衡位（傷害+15% / 速-10%）",
+          "dmg_pct": 0.15,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": -0.1,
+          "dmg_taken_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "form_bird",
+      "name": "鳥翔陣",
+      "short_name": "鳥陣",
+      "description": "極速搶先手陣：隊長速度 +18%，隊員速度 +14%。【大克天覆陣 +10%】，【被龍飛陣大克】。",
+      "major_counters": [
+        "form_heaven"
+      ],
+      "minor_counters": [
+        "form_none"
+      ],
+      "slots": [
+        {
+          "slot": 0,
+          "label": "翔首位（速度+18%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.18,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 1,
+          "label": "左翼位（速度+14%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.14,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 2,
+          "label": "右翼位（速度+14%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.14,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 3,
+          "label": "疾風位（速度+14%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.14,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 4,
+          "label": "尾羽位（速度+14%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.14,
+          "dmg_taken_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "form_dragon",
+      "name": "龍飛陣",
+      "short_name": "龍陣",
+      "description": "經典多核奇陣：1物防+15%、2法防+15%、3法攻+20%、4速度+12%、5物攻+15%。【大克鳥翔陣 +10%】，【被地載陣大克】。",
+      "major_counters": [
+        "form_bird"
+      ],
+      "minor_counters": [
+        "form_none"
+      ],
+      "slots": [
+        {
+          "slot": 0,
+          "label": "龍一位（物防+15%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.15,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 1,
+          "label": "龍二位（法防+15%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.15,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 2,
+          "label": "龍三位（法攻+20%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.2,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 3,
+          "label": "龍四位（速度+12%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.12,
+          "dmg_taken_pct": 0.0
+        },
+        {
+          "slot": 4,
+          "label": "龍五位（物攻+15%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.15,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "form_earth",
+      "name": "地載陣",
+      "short_name": "地陣",
+      "description": "鐵桶減傷反打陣：隊長減傷 15%、2/3/4號位減傷 12%、5號位傷害 +12%。【大克龍飛陣 +10%】，【被天覆陣大克】。",
+      "major_counters": [
+        "form_dragon"
+      ],
+      "minor_counters": [
+        "form_none"
+      ],
+      "slots": [
+        {
+          "slot": 0,
+          "label": "厚土位（承傷-15%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": -0.15
+        },
+        {
+          "slot": 1,
+          "label": "磐石位（承傷-12%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": -0.12
+        },
+        {
+          "slot": 2,
+          "label": "鎮嶽位（承傷-12%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": -0.12
+        },
+        {
+          "slot": 3,
+          "label": "玄坤位（承傷-12%）",
+          "dmg_pct": 0.0,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": -0.12
+        },
+        {
+          "slot": 4,
+          "label": "破軍位（傷害+12%）",
+          "dmg_pct": 0.12,
+          "patk_pct": 0.0,
+          "matk_pct": 0.0,
+          "pdef_pct": 0.0,
+          "mdef_pct": 0.0,
+          "spd_pct": 0.0,
+          "dmg_taken_pct": 0.0
+        }
+      ]
+    }
+  ]
+}

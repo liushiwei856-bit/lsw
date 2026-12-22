@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {
+      "id": "q_main_01",
+      "title": "【主線】長安初探",
+      "category": "main",
+      "giver_npc_id": "npc_li_shimin",
+      "turn_in_npc_id": "npc_li_shimin",
+      "prereq_quest_id": "",
+      "description": "前往東門外的長安郊外，向「前哨斥候」探詢軍情，並擊敗 1 隊巡邏山賊。",
+      "objectives": [
+        {
+          "id": "obj_talk_scout",
+          "type": "talk_npc",
+          "target": "npc_scout",
+          "required": 1,
+          "label": "與長安郊外「前哨斥候」對話"
+        },
+        {
+          "id": "obj_win_patrol",
+          "type": "win_encounter",
+          "target": "enc_wild_patrol",
+          "required": 1,
+          "label": "擊敗巡邏山賊 (5v5)"
+        }
+      ],
+      "rewards": {
+        "exp": 450,
+        "gold": 800,
+        "items": [
+          {
+            "item_id": "item_craft_iron",
+            "qty": 3
+          },
+          {
+            "item_id": "item_pet_dew",
+            "qty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_main_02",
+      "title": "【主線】兵強馬壯",
+      "category": "main",
+      "giver_npc_id": "npc_li_shimin",
+      "turn_in_npc_id": "npc_li_shimin",
+      "prereq_quest_id": "q_main_01",
+      "description": "在決戰妖尊之前強化戰力：於「角色與裝備」打造 1 件裝備，並於「召喚獸養成」洗煉 1 次靈獸。",
+      "objectives": [
+        {
+          "id": "obj_craft_1",
+          "type": "craft_equipment",
+          "target": "any",
+          "required": 1,
+          "label": "打造任意裝備 1 次"
+        },
+        {
+          "id": "obj_wash_1",
+          "type": "wash_pet",
+          "target": "any",
+          "required": 1,
+          "label": "使用金柳露洗煉召喚獸 1 次"
+        }
+      ],
+      "rewards": {
+        "exp": 550,
+        "gold": 1200,
+        "items": [
+          {
+            "item_id": "book_high_crit",
+            "qty": 1
+          },
+          {
+            "item_id": "item_craft_iron",
+            "qty": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_main_03",
+      "title": "【主線】九幽伏魔",
+      "category": "main",
+      "giver_npc_id": "npc_li_shimin",
+      "turn_in_npc_id": "npc_li_shimin",
+      "prereq_quest_id": "q_main_02",
+      "description": "穿過長安郊外東側傳送陣進入「九幽秘境」，挑戰並擊敗任意難度的九幽妖尊。",
+      "objectives": [
+        {
+          "id": "obj_clear_boss",
+          "type": "win_encounter_tag",
+          "target": "boss",
+          "required": 1,
+          "label": "在九幽秘境擊敗九幽妖尊（任意難度）"
+        }
+      ],
+      "rewards": {
+        "exp": 1200,
+        "gold": 2500,
+        "items": [
+          {
+            "item_id": "item_pet_dew",
+            "qty": 5
+          },
+          {
+            "item_id": "item_craft_iron",
+            "qty": 6
+          },
+          {
+            "item_id": "book_high_vanguard",
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_daily_patrol",
+      "title": "【日常】郊外清剿",
+      "category": "daily",
+      "giver_npc_id": "npc_li_shimin",
+      "turn_in_npc_id": "npc_li_shimin",
+      "prereq_quest_id": "",
+      "description": "每日巡防委託：在長安郊外擊敗 2 隊巡邏山賊，領取日常精鐵與金柳露補給。",
+      "objectives": [
+        {
+          "id": "obj_daily_patrol_2",
+          "type": "win_encounter",
+          "target": "enc_wild_patrol",
+          "required": 2,
+          "label": "擊敗巡邏山賊"
+        }
+      ],
+      "rewards": {
+        "exp": 320,
+        "gold": 600,
+        "items": [
+          {
+            "item_id": "item_pet_dew",
+            "qty": 2
+          },
+          {
+            "item_id": "item_craft_iron",
+            "qty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_daily_boss",
+      "title": "【日常】秘境試煉",
+      "category": "daily",
+      "giver_npc_id": "npc_scout",
+      "turn_in_npc_id": "npc_scout",
+      "prereq_quest_id": "",
+      "description": "每日首領懸賞：前往九幽秘境擊敗九幽妖尊 1 次（任意難度），向斥候回報領賞。",
+      "objectives": [
+        {
+          "id": "obj_daily_boss_1",
+          "type": "win_encounter_tag",
+          "target": "boss",
+          "required": 1,
+          "label": "擊敗九幽妖尊"
+        }
+      ],
+      "rewards": {
+        "exp": 600,
+        "gold": 1100,
+        "items": [
+          {
+            "item_id": "item_craft_iron",
+            "qty": 3
+          },
+          {
+            "item_id": "book_high_swift",
+            "qty": 1
+          }
+        ]
+      }
+    }
+  ]
+}

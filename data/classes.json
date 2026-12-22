@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "base_stat_offset": 10,
+    "points_per_level": 5,
+    "reset_item_id": "item_stat_reset"
+  },
+  "classes": [
+    {
+      "unit_id": "hero_blade",
+      "name": "劍俠客",
+      "sect": "天策劍宗",
+      "role_desc": "高爆發物理點殺（推薦 4力1敏）",
+      "base": {
+        "hp": 220,
+        "mp": 80,
+        "patk": 42,
+        "pdef": 20,
+        "matk": 20,
+        "mdef": 20,
+        "speed": 20,
+        "crit_rate": 0.14,
+        "seal_hit": 10,
+        "seal_resist": 12
+      },
+      "per_level": {
+        "hp": 11.0,
+        "mp": 3.0,
+        "patk": 1.2,
+        "pdef": 0.6,
+        "matk": 0.5,
+        "mdef": 0.5,
+        "speed": 0.4
+      },
+      "coeff": {
+        "con": {
+          "hp": 6.2,
+          "mdef": 0.25,
+          "speed": 0.1
+        },
+        "mag": {
+          "mp": 2.8,
+          "matk": 0.72,
+          "mdef": 0.65
+        },
+        "str": {
+          "patk": 0.88,
+          "mdef": 0.2,
+          "speed": 0.1
+        },
+        "end": {
+          "pdef": 1.4,
+          "mdef": 0.15,
+          "speed": 0.1
+        },
+        "agi": {
+          "speed": 0.78
+        }
+      },
+      "recommended": {
+        "con": 0,
+        "mag": 0,
+        "str": 4,
+        "end": 0,
+        "agi": 1
+      }
+    },
+    {
+      "unit_id": "hero_mage",
+      "name": "龍太子",
+      "sect": "東海龍宮",
+      "role_desc": "群體法術壓制（推薦 5魔）",
+      "base": {
+        "hp": 200,
+        "mp": 110,
+        "patk": 24,
+        "pdef": 18,
+        "matk": 44,
+        "mdef": 28,
+        "speed": 18,
+        "crit_rate": 0.12,
+        "seal_hit": 12,
+        "seal_resist": 15
+      },
+      "per_level": {
+        "hp": 10.0,
+        "mp": 4.5,
+        "patk": 0.5,
+        "pdef": 0.5,
+        "matk": 1.2,
+        "mdef": 0.8,
+        "speed": 0.3
+      },
+      "coeff": {
+        "con": {
+          "hp": 5.8,
+          "mdef": 0.3,
+          "speed": 0.1
+        },
+        "mag": {
+          "mp": 3.4,
+          "matk": 0.9,
+          "mdef": 0.72
+        },
+        "str": {
+          "patk": 0.65,
+          "mdef": 0.15,
+          "speed": 0.1
+        },
+        "end": {
+          "pdef": 1.3,
+          "mdef": 0.2,
+          "speed": 0.1
+        },
+        "agi": {
+          "speed": 0.72
+        }
+      },
+      "recommended": {
+        "con": 0,
+        "mag": 5,
+        "str": 0,
+        "end": 0,
+        "agi": 0
+      }
+    },
+    {
+      "unit_id": "hero_sealer",
+      "name": "逍遙生",
+      "sect": "靈台方寸",
+      "role_desc": "高速先手封印（推薦 3敏1體1耐）",
+      "base": {
+        "hp": 210,
+        "mp": 95,
+        "patk": 26,
+        "pdef": 22,
+        "matk": 30,
+        "mdef": 24,
+        "speed": 26,
+        "crit_rate": 0.1,
+        "seal_hit": 30,
+        "seal_resist": 20
+      },
+      "per_level": {
+        "hp": 10.5,
+        "mp": 3.5,
+        "patk": 0.6,
+        "pdef": 0.7,
+        "matk": 0.8,
+        "mdef": 0.6,
+        "speed": 0.6
+      },
+      "coeff": {
+        "con": {
+          "hp": 6.0,
+          "mdef": 0.28,
+          "speed": 0.1
+        },
+        "mag": {
+          "mp": 3.0,
+          "matk": 0.78,
+          "mdef": 0.68
+        },
+        "str": {
+          "patk": 0.68,
+          "mdef": 0.15,
+          "speed": 0.1
+        },
+        "end": {
+          "pdef": 1.4,
+          "mdef": 0.18,
+          "speed": 0.1
+        },
+        "agi": {
+          "speed": 0.85
+        }
+      },
+      "recommended": {
+        "con": 1,
+        "mag": 0,
+        "str": 0,
+        "end": 1,
+        "agi": 3
+      }
+    },
+    {
+      "unit_id": "hero_healer",
+      "name": "玄彩娥",
+      "sect": "普陀慈航",
+      "role_desc": "血耐群療護陣（推薦 2體2耐1敏）",
+      "base": {
+        "hp": 235,
+        "mp": 100,
+        "patk": 22,
+        "pdef": 24,
+        "matk": 42,
+        "mdef": 26,
+        "speed": 20,
+        "crit_rate": 0.1,
+        "seal_hit": 10,
+        "seal_resist": 24
+      },
+      "per_level": {
+        "hp": 12.0,
+        "mp": 4.0,
+        "patk": 0.5,
+        "pdef": 0.8,
+        "matk": 2.4,
+        "mdef": 0.7,
+        "speed": 0.4
+      },
+      "coeff": {
+        "con": {
+          "hp": 6.6,
+          "mdef": 0.3,
+          "speed": 0.1
+        },
+        "mag": {
+          "mp": 3.2,
+          "matk": 0.85,
+          "mdef": 0.72
+        },
+        "str": {
+          "patk": 0.6,
+          "mdef": 0.15,
+          "speed": 0.1
+        },
+        "end": {
+          "pdef": 1.5,
+          "mdef": 0.2,
+          "speed": 0.1
+        },
+        "agi": {
+          "speed": 0.76
+        }
+      },
+      "recommended": {
+        "con": 2,
+        "mag": 0,
+        "str": 0,
+        "end": 2,
+        "agi": 1
+      }
+    },
+    {
+      "unit_id": "hero_lion",
+      "name": "狂獅戰將",
+      "sect": "狂獅嶺",
+      "role_desc": "物理群攻面傷（推薦 4力1體）",
+      "base": {
+        "hp": 255,
+        "mp": 75,
+        "patk": 44,
+        "pdef": 22,
+        "matk": 16,
+        "mdef": 18,
+        "speed": 18,
+        "crit_rate": 0.14,
+        "seal_hit": 8,
+        "seal_resist": 14
+      },
+      "per_level": {
+        "hp": 12.5,
+        "mp": 2.6,
+        "patk": 1.25,
+        "pdef": 0.65,
+        "matk": 0.4,
+        "mdef": 0.45,
+        "speed": 0.35
+      },
+      "coeff": {
+        "con": {
+          "hp": 6.8,
+          "mdef": 0.25,
+          "speed": 0.1
+        },
+        "mag": {
+          "mp": 2.4,
+          "matk": 0.6,
+          "mdef": 0.55
+        },
+        "str": {
+          "patk": 0.9,
+          "mdef": 0.2,
+          "speed": 0.1
+        },
+        "end": {
+          "pdef": 1.45,
+          "mdef": 0.15,
+          "speed": 0.1
+        },
+        "agi": {
+          "speed": 0.72
+        }
+      },
+      "recommended": {
+        "con": 1,
+        "mag": 0,
+        "str": 4,
+        "end": 0,
+        "agi": 0
+      }
+    },
+    {
+      "unit_id": "hero_judge",
+      "name": "幽冥判官",
+      "sect": "幽冥府",
+      "role_desc": "群體破甲毒療（推薦 2體2耐1敏）",
+      "base": {
+        "hp": 265,
+        "mp": 100,
+        "patk": 24,
+        "pdef": 26,
+        "matk": 28,
+        "mdef": 26,
+        "speed": 22,
+        "crit_rate": 0.08,
+        "seal_hit": 16,
+        "seal_resist": 18
+      },
+      "per_level": {
+        "hp": 13.0,
+        "mp": 3.8,
+        "patk": 0.6,
+        "pdef": 0.85,
+        "matk": 0.75,
+        "mdef": 0.75,
+        "speed": 0.48
+      },
+      "coeff": {
+        "con": {
+          "hp": 7.0,
+          "mdef": 0.3,
+          "speed": 0.1
+        },
+        "mag": {
+          "mp": 3.0,
+          "matk": 0.75,
+          "mdef": 0.7
+        },
+        "str": {
+          "patk": 0.62,
+          "mdef": 0.2,
+          "speed": 0.1
+        },
+        "end": {
+          "pdef": 1.55,
+          "mdef": 0.2,
+          "speed": 0.1
+        },
+        "agi": {
+          "speed": 0.82
+        }
+      },
+      "recommended": {
+        "con": 2,
+        "mag": 0,
+        "str": 0,
+        "end": 2,
+        "agi": 1
+      }
+    }
+  ]
+}

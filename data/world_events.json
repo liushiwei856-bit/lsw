@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "chests": [
+    {
+      "id": "chest_changan_01",
+      "map_id": "map_changan_city",
+      "name": "長安城府秘匣",
+      "pos": [
+        1460,
+        740
+      ],
+      "rewards": {
+        "gold": 800,
+        "items": {
+          "item_gem_pouch": 2,
+          "item_pet_dew": 2
+        }
+      }
+    },
+    {
+      "id": "chest_outskirts_01",
+      "map_id": "map_changan_outskirts",
+      "name": "郊外古亭寶箱",
+      "pos": [
+        1320,
+        760
+      ],
+      "rewards": {
+        "gold": 1000,
+        "items": {
+          "item_craft_iron": 3,
+          "item_hp_pill": 3
+        }
+      }
+    },
+    {
+      "id": "chest_sanctum_01",
+      "map_id": "map_boss_sanctum",
+      "name": "九幽遺寶箱",
+      "pos": [
+        1340,
+        740
+      ],
+      "rewards": {
+        "gold": 1500,
+        "items": {
+          "item_gem_pouch": 3,
+          "item_craft_iron": 4
+        }
+      }
+    },
+    {
+      "id": "chest_dragon_01",
+      "map_id": "map_dragon_palace",
+      "name": "東海龍宮珍珠寶箱",
+      "pos": [
+        1360,
+        720
+      ],
+      "rewards": {
+        "gold": 1800,
+        "items": {
+          "item_gem_pouch": 4,
+          "item_pet_dew": 4
+        }
+      }
+    },
+    {
+      "id": "chest_underworld_01",
+      "map_id": "map_underworld",
+      "name": "奈何橋幽冥寶箱",
+      "pos": [
+        1360,
+        720
+      ],
+      "rewards": {
+        "gold": 2200,
+        "items": {
+          "item_gem_pouch": 5,
+          "item_craft_iron": 5
+        }
+      }
+    },
+    {
+      "id": "chest_flaming_01",
+      "map_id": "map_flaming_mountain",
+      "name": "火焰山芭蕉秘寶箱",
+      "pos": [
+        1380,
+        740
+      ],
+      "rewards": {
+        "gold": 3000,
+        "items": {
+          "item_gem_pouch": 6,
+          "item_pet_dew": 6,
+          "item_craft_iron": 6
+        }
+      }
+    },
+    {
+      "id": "chest_jianye_01",
+      "map_id": "map_jianye_city",
+      "name": "建鄴水鄉秘匣",
+      "pos": [
+        1380,
+        740
+      ],
+      "rewards": {
+        "gold": 700,
+        "items": {
+          "item_pet_dew": 3,
+          "item_craft_iron": 2
+        }
+      }
+    },
+    {
+      "id": "chest_aolai_01",
+      "map_id": "map_aolai_country",
+      "name": "傲來漁港寶箱",
+      "pos": [
+        1360,
+        740
+      ],
+      "rewards": {
+        "gold": 1200,
+        "items": {
+          "item_gem_pouch": 3,
+          "item_pet_dew": 3
+        }
+      }
+    },
+    {
+      "id": "chest_huaguo_01",
+      "map_id": "map_huaguo_mountain",
+      "name": "花果山仙桃秘匣",
+      "pos": [
+        1360,
+        740
+      ],
+      "rewards": {
+        "gold": 2400,
+        "items": {
+          "item_gem_pouch": 4,
+          "item_craft_iron": 5
+        }
+      }
+    },
+    {
+      "id": "chest_heaven_01",
+      "map_id": "map_heavenly_palace",
+      "name": "凌霄南天門神匣",
+      "pos": [
+        1380,
+        740
+      ],
+      "rewards": {
+        "gold": 3600,
+        "items": {
+          "item_gem_pouch": 6,
+          "book_high_crit": 1,
+          "item_pet_dew": 6
+        }
+      }
+    },
+    {
+      "id": "chest_changshou_village_01",
+      "map_id": "map_changshou_village",
+      "name": "長壽村秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 1825,
+      "items": {
+        "item_gem_pouch": 1,
+        "item_repel_incense": 2,
+        "item_craft_iron": 2
+      }
+    },
+    {
+      "id": "chest_zhuzi_kingdom_01",
+      "map_id": "map_zhuzi_kingdom",
+      "name": "朱紫國秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 2350,
+      "items": {
+        "item_gem_pouch": 2,
+        "item_repel_incense": 2,
+        "item_craft_iron": 3
+      }
+    },
+    {
+      "id": "chest_baoxiang_kingdom_01",
+      "map_id": "map_baoxiang_kingdom",
+      "name": "寶象國秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 2525,
+      "items": {
+        "item_gem_pouch": 2,
+        "item_repel_incense": 2,
+        "item_craft_iron": 3
+      }
+    },
+    {
+      "id": "chest_xiliang_kingdom_01",
+      "map_id": "map_xiliang_kingdom",
+      "name": "西梁女國秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 2700,
+      "items": {
+        "item_gem_pouch": 3,
+        "item_repel_incense": 2,
+        "item_craft_iron": 4
+      }
+    },
+    {
+      "id": "chest_donghai_bay_01",
+      "map_id": "map_donghai_bay",
+      "name": "東海灣秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 775,
+      "items": {
+        "item_gem_pouch": 1,
+        "item_repel_incense": 2,
+        "item_craft_iron": 2
+      }
+    },
+    {
+      "id": "chest_datang_guojing_01",
+      "map_id": "map_datang_guojing",
+      "name": "大唐國境秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 1300,
+      "items": {
+        "item_gem_pouch": 1,
+        "item_repel_incense": 2,
+        "item_craft_iron": 2
+      }
+    },
+    {
+      "id": "chest_datang_jingwai_01",
+      "map_id": "map_datang_jingwai",
+      "name": "大唐境外秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 1825,
+      "items": {
+        "item_gem_pouch": 1,
+        "item_repel_incense": 2,
+        "item_craft_iron": 2
+      }
+    },
+    {
+      "id": "chest_changshou_outskirts_01",
+      "map_id": "map_changshou_outskirts",
+      "name": "長壽郊外秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 2000,
+      "items": {
+        "item_gem_pouch": 2,
+        "item_repel_incense": 2,
+        "item_craft_iron": 2
+      }
+    },
+    {
+      "id": "chest_beiju_luzhou_01",
+      "map_id": "map_beiju_luzhou",
+      "name": "北俱蘆洲秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 2875,
+      "items": {
+        "item_gem_pouch": 3,
+        "item_repel_incense": 2,
+        "item_craft_iron": 4
+      }
+    },
+    {
+      "id": "chest_qilin_mountain_01",
+      "map_id": "map_qilin_mountain",
+      "name": "麒麟山秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 3050,
+      "items": {
+        "item_gem_pouch": 3,
+        "item_repel_incense": 2,
+        "item_craft_iron": 4
+      }
+    },
+    {
+      "id": "chest_putuo_mountain_01",
+      "map_id": "map_putuo_mountain",
+      "name": "普陀山秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 1650,
+      "items": {
+        "item_gem_pouch": 1,
+        "item_repel_incense": 2,
+        "item_craft_iron": 2
+      }
+    },
+    {
+      "id": "chest_wuzhuang_guan_01",
+      "map_id": "map_wuzhuang_guan",
+      "name": "五莊觀秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 2175,
+      "items": {
+        "item_gem_pouch": 2,
+        "item_repel_incense": 2,
+        "item_craft_iron": 3
+      }
+    },
+    {
+      "id": "chest_xiaoxitian_01",
+      "map_id": "map_xiaoxitian",
+      "name": "小西天秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 3225,
+      "items": {
+        "item_gem_pouch": 3,
+        "item_repel_incense": 2,
+        "item_craft_iron": 5
+      }
+    },
+    {
+      "id": "chest_wuming_guicheng_01",
+      "map_id": "map_wuming_guicheng",
+      "name": "無名鬼城秘寶寶箱",
+      "pos": [
+        1260,
+        620
+      ],
+      "gold": 3400,
+      "items": {
+        "item_gem_pouch": 4,
+        "item_repel_incense": 2,
+        "item_craft_iron": 5
+      }
+    }
+  ]
+}

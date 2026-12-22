@@ -1,0 +1,1732 @@
+{
+  "schema_version": 1,
+  "default_map_id": "map_changan_city",
+  "maps": [
+    {
+      "id": "map_changan_city",
+      "name": "長安主城",
+      "subtitle": "4倍超大主城 (3840×2160) · 任務、打造、御獸與跨城樞紐",
+      "bg_path": "res://assets/art/maps/map_changan_city_bg.png",
+      "mask_path": "res://assets/art/maps/map_changan_city_large_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        1480,
+        1080
+      ],
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_city_to_outskirts",
+          "name": "東門 ➔ 江南野外 (4倍大)",
+          "pos": [
+            3540,
+            1080
+          ],
+          "target_map_id": "map_changan_outskirts",
+          "target_spawn": [
+            320,
+            1080
+          ],
+          "color_hex": "#38b6a8"
+        },
+        {
+          "id": "portal_city_to_jianye",
+          "name": "南門 ➔ 建鄴城",
+          "pos": [
+            1920,
+            1920
+          ],
+          "target_map_id": "map_jianye_city",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#f0c975"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_li_shimin",
+          "name": "長安城守·李將軍",
+          "art_id": "npc_li_shimin",
+          "pos": [
+            1920,
+            740
+          ],
+          "face_left": false,
+          "service": "quest",
+          "greeting": "少俠來得正好！近來長安郊外山賊橫行，東方九幽秘境更有妖氣異動。可願接下清剿與伏魔重任？"
+        },
+        {
+          "id": "npc_blacksmith",
+          "name": "歐冶鍛師",
+          "art_id": "npc_blacksmith",
+          "pos": [
+            780,
+            960
+          ],
+          "face_left": false,
+          "service": "hero_equip",
+          "greeting": "工欲善其事，必先利其器！百煉精鐵打造 6 部位神兵，每 10 次必出珍品藍字詞條。"
+        },
+        {
+          "id": "npc_pet_master",
+          "name": "御獸仙翁",
+          "art_id": "npc_pet_master",
+          "pos": [
+            3020,
+            960
+          ],
+          "face_left": true,
+          "service": "pet_cultivation",
+          "greeting": "靈獸乃戰場左膀右臂。拿好金柳露與高階獸訣，洗煉珍品、打書合寵皆可在此完成。"
+        }
+      ],
+      "patrols": [],
+      "world_map_pos": [
+        140,
+        220
+      ],
+      "recommended_level": 1,
+      "world_size": [
+        3840,
+        2160
+      ],
+      "tile_grid": [
+        2,
+        2
+      ],
+      "tile_paths": [
+        [
+          "res://assets/art/maps/map_changan_city_tile_0_0.png",
+          "res://assets/art/maps/map_changan_city_tile_1_0.png"
+        ],
+        [
+          "res://assets/art/maps/map_changan_city_tile_0_1.png",
+          "res://assets/art/maps/map_changan_city_tile_1_1.png"
+        ]
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_changan_outskirts",
+      "name": "江南野外",
+      "subtitle": "4倍超大野外 (3840×2160) · 暗雷遇敵、巡邏山賊與三界要道",
+      "bg_path": "res://assets/art/maps/map_changan_outskirts_bg.png",
+      "mask_path": "res://assets/art/maps/map_changan_outskirts_large_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        360,
+        1080
+      ],
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_outskirts_to_city",
+          "name": "西返 ➔ 長安主城",
+          "pos": [
+            260,
+            1080
+          ],
+          "target_map_id": "map_changan_city",
+          "target_spawn": [
+            3340,
+            1080
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_outskirts_to_sanctum",
+          "name": "東行 ➔ 九幽秘境 (Boss)",
+          "pos": [
+            3540,
+            620
+          ],
+          "target_map_id": "map_boss_sanctum",
+          "target_spawn": [
+            270,
+            555
+          ],
+          "color_hex": "#c678dd"
+        },
+        {
+          "id": "portal_outskirts_to_dragon",
+          "name": "東南水門 ➔ 東海龍宮",
+          "pos": [
+            3540,
+            1680
+          ],
+          "target_map_id": "map_dragon_palace",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_scout",
+          "name": "前哨斥候",
+          "art_id": "npc_scout",
+          "pos": [
+            1120,
+            1340
+          ],
+          "face_left": false,
+          "service": "quest",
+          "greeting": "報告少俠！前方就是巡邏山賊的據點，擊敗他們可獲得精鐵與金柳露；穿過東邊紫色傳送陣即可直抵九幽秘境！"
+        }
+      ],
+      "patrols": [
+        {
+          "id": "patrol_bandit_01",
+          "name": "巡邏山賊 (5v5)",
+          "art_id": "enemy_bandit_chief",
+          "pos": [
+            2320,
+            1080
+          ],
+          "encounter_id": "enc_wild_patrol"
+        }
+      ],
+      "world_map_pos": [
+        360,
+        220
+      ],
+      "recommended_level": 30,
+      "world_size": [
+        3840,
+        2160
+      ],
+      "tile_grid": [
+        2,
+        2
+      ],
+      "tile_paths": [
+        [
+          "res://assets/art/maps/map_changan_outskirts_tile_0_0.png",
+          "res://assets/art/maps/map_changan_outskirts_tile_1_0.png"
+        ],
+        [
+          "res://assets/art/maps/map_changan_outskirts_tile_0_1.png",
+          "res://assets/art/maps/map_changan_outskirts_tile_1_1.png"
+        ]
+      ],
+      "random_encounter_enabled": true,
+      "random_encounter_id": "enc_wild_patrol",
+      "random_encounter_level": 28
+    },
+    {
+      "id": "map_boss_sanctum",
+      "name": "九幽秘境",
+      "subtitle": "首領試煉 · 普通 / 困難 / 噩夢多難度 Boss 挑戰",
+      "bg_path": "res://assets/art/maps/map_boss_sanctum_bg.png",
+      "mask_path": "res://assets/art/maps/map_boss_sanctum_mask.png",
+      "bgm_id": "sanctum",
+      "default_spawn": [
+        270,
+        555
+      ],
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_sanctum_to_outskirts",
+          "name": "西返 ➔ 長安郊外",
+          "pos": [
+            168,
+            555
+          ],
+          "target_map_id": "map_changan_outskirts",
+          "target_spawn": [
+            1620,
+            540
+          ],
+          "color_hex": "#4ea8de"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_boss_altar",
+          "name": "九幽妖尊 (多難度 Boss)",
+          "art_id": "boss_nether_lord",
+          "pos": [
+            1390,
+            545
+          ],
+          "face_left": true,
+          "service": "boss_challenge",
+          "boss_encounters": [
+            "enc_boss_normal",
+            "enc_boss_hard",
+            "enc_boss_nightmare"
+          ],
+          "greeting": "凡人竟敢踏入九幽祭壇？選擇你的試煉難度，接下本尊的九幽焚天吧！"
+        }
+      ],
+      "patrols": [],
+      "world_map_pos": [
+        580,
+        110
+      ],
+      "recommended_level": 35,
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_dragon_palace",
+      "name": "東海龍宮",
+      "subtitle": "Lv.40 水晶龍宮 · 畫魂秘境與東海試煉",
+      "bg_path": "res://assets/art/maps/map_dragon_palace_bg.png",
+      "mask_path": "res://assets/art/maps/map_dragon_palace_mask.png",
+      "bgm_id": "dragon_palace",
+      "default_spawn": [
+        320,
+        560
+      ],
+      "world_map_pos": [
+        580,
+        330
+      ],
+      "recommended_level": 40,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_dragon_to_outskirts",
+          "name": "西歸 ➔ 長安郊外",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_changan_outskirts",
+          "target_spawn": [
+            1540,
+            780
+          ],
+          "color_hex": "#38b6a8"
+        },
+        {
+          "id": "portal_dragon_to_underworld",
+          "name": "幽海裂隙 ➔ 陰曹地府",
+          "pos": [
+            1700,
+            560
+          ],
+          "target_map_id": "map_underworld",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#b87cff"
+        },
+        {
+          "id": "portal_dragon_to_aolai",
+          "name": "海路 ➔ 傲來國",
+          "pos": [
+            960,
+            920
+          ],
+          "target_map_id": "map_aolai_country",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_dragon_envoy",
+          "name": "東海龍宮使者 (隱藏首領)",
+          "art_id": "hero_mage",
+          "pos": [
+            1080,
+            480
+          ],
+          "face_left": true,
+          "service": "boss_challenge",
+          "boss_encounters": [
+            "enc_boss_dragon_king"
+          ],
+          "greeting": "東海龍宮乃法術聖地。若想挑戰東海敖廣幻影、贏取高階寶石與神獸精魄，請做好萬全準備！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_underworld",
+      "name": "陰曹地府",
+      "subtitle": "Lv.50 奈何橋畔 · 幽冥判官與閻羅試煉",
+      "bg_path": "res://assets/art/maps/map_underworld_bg.png",
+      "mask_path": "res://assets/art/maps/map_underworld_mask.png",
+      "bgm_id": "sanctum",
+      "default_spawn": [
+        320,
+        560
+      ],
+      "world_map_pos": [
+        800,
+        220
+      ],
+      "recommended_level": 50,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_underworld_to_dragon",
+          "name": "西歸 ➔ 東海龍宮",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_dragon_palace",
+          "target_spawn": [
+            1540,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        },
+        {
+          "id": "portal_underworld_to_flaming",
+          "name": "熔岩古道 ➔ 火焰山秘境",
+          "pos": [
+            1700,
+            560
+          ],
+          "target_map_id": "map_flaming_mountain",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#ff9e44"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_yanluo_keeper",
+          "name": "閻羅殿守衛 (隱藏首領)",
+          "art_id": "hero_judge",
+          "pos": [
+            1080,
+            480
+          ],
+          "face_left": true,
+          "service": "boss_challenge",
+          "boss_encounters": [
+            "enc_boss_yanluo"
+          ],
+          "greeting": "陰曹地府森羅殿前，唯有通過閻羅判官首領考驗的隊伍，方能踏足火焰山秘境。"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true,
+      "random_encounter_id": "enc_wild_patrol",
+      "random_encounter_level": 50
+    },
+    {
+      "id": "map_flaming_mountain",
+      "name": "火焰山秘境",
+      "subtitle": "Lv.60 烈焰聖壇 · 超級神龍與牛魔王試煉",
+      "bg_path": "res://assets/art/maps/map_flaming_mountain_bg.png",
+      "mask_path": "res://assets/art/maps/map_flaming_mountain_mask.png",
+      "bgm_id": "flaming_mountain",
+      "default_spawn": [
+        320,
+        560
+      ],
+      "world_map_pos": [
+        1020,
+        220
+      ],
+      "recommended_level": 60,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_flaming_to_underworld",
+          "name": "西歸 ➔ 陰曹地府",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_underworld",
+          "target_spawn": [
+            1540,
+            560
+          ],
+          "color_hex": "#b87cff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_flaming_altar",
+          "name": "火焰山聖壇·牛魔王",
+          "art_id": "boss_nether_lord",
+          "pos": [
+            1120,
+            480
+          ],
+          "face_left": true,
+          "service": "boss_challenge",
+          "boss_encounters": [
+            "enc_boss_bull_demon"
+          ],
+          "greeting": "八百里火焰山，唯強者能存！擊敗平天大聖牛魔王幻影，即可奪得無上首通秘寶！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true,
+      "random_encounter_id": "enc_wild_patrol",
+      "random_encounter_level": 60
+    },
+    {
+      "id": "map_jianye_city",
+      "name": "建鄴城",
+      "subtitle": "Lv.10 江南水鄉 · 經典新手主城與東海門戶",
+      "bg_path": "res://assets/art/maps/map_jianye_city_bg.png",
+      "mask_path": "res://assets/art/maps/map_jianye_city_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        320,
+        560
+      ],
+      "world_map_pos": [
+        140,
+        380
+      ],
+      "recommended_level": 10,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_jianye_to_city",
+          "name": "北返 ➔ 長安主城",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_changan_city",
+          "target_spawn": [
+            960,
+            820
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_jianye_to_dragon",
+          "name": "東渡 ➔ 東海龍宮",
+          "pos": [
+            1700,
+            560
+          ],
+          "target_map_id": "map_dragon_palace",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_jianye_elder",
+          "name": "建鄴城·老漁翁",
+          "art_id": "npc_pet_master",
+          "pos": [
+            1040,
+            470
+          ],
+          "face_left": true,
+          "service": "pet_cultivation",
+          "greeting": "歡迎來到建鄴城！江南水鄉盛產海毛蟲，不妨前往御獸仙翁處培育屬於你的靈獸！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_aolai_country",
+      "name": "傲來國",
+      "subtitle": "Lv.25 東海港鎮 · 漁港市集與花果山入口",
+      "bg_path": "res://assets/art/maps/map_aolai_country_bg.png",
+      "mask_path": "res://assets/art/maps/map_aolai_country_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        320,
+        560
+      ],
+      "world_map_pos": [
+        580,
+        460
+      ],
+      "recommended_level": 25,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_aolai_to_dragon",
+          "name": "西歸 ➔ 東海龍宮",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_dragon_palace",
+          "target_spawn": [
+            960,
+            800
+          ],
+          "color_hex": "#48e5ff"
+        },
+        {
+          "id": "portal_aolai_to_huaguo",
+          "name": "北上 ➔ 花果山",
+          "pos": [
+            1700,
+            560
+          ],
+          "target_map_id": "map_huaguo_mountain",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#7bed9f"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_aolai_captain",
+          "name": "傲來海盜首領 (區域挑戰)",
+          "art_id": "enemy_bandit_chief",
+          "pos": [
+            1120,
+            480
+          ],
+          "face_left": true,
+          "service": "boss_challenge",
+          "boss_encounters": [
+            "enc_boss_aolai_pirate"
+          ],
+          "greeting": "這片傲來碼頭歸我管！想往花果山去，先過本船長這關！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_huaguo_mountain",
+      "name": "花果山",
+      "subtitle": "Lv.45 水簾仙山 · 桃花林與齊天大聖遺跡",
+      "bg_path": "res://assets/art/maps/map_huaguo_mountain_bg.png",
+      "mask_path": "res://assets/art/maps/map_huaguo_mountain_mask.png",
+      "bgm_id": "dragon_palace",
+      "default_spawn": [
+        320,
+        560
+      ],
+      "world_map_pos": [
+        800,
+        460
+      ],
+      "recommended_level": 45,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_huaguo_to_aolai",
+          "name": "南返 ➔ 傲來國",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_aolai_country",
+          "target_spawn": [
+            1540,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        },
+        {
+          "id": "portal_huaguo_to_heaven",
+          "name": "騰雲 ➔ 南天門·天宮",
+          "pos": [
+            1700,
+            560
+          ],
+          "target_map_id": "map_heavenly_palace",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#ffe599"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_huaguo_sage",
+          "name": "水簾洞·齊天妖王幻影",
+          "art_id": "hero_lion",
+          "pos": [
+            1080,
+            480
+          ],
+          "face_left": true,
+          "service": "boss_challenge",
+          "boss_encounters": [
+            "enc_boss_monkey_king"
+          ],
+          "greeting": "花果山福地，水簾洞洞天！接下老孫的三棒試煉吧！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true,
+      "random_encounter_id": "enc_wild_patrol",
+      "random_encounter_level": 45
+    },
+    {
+      "id": "map_heavenly_palace",
+      "name": "天宮",
+      "subtitle": "Lv.65 凌霄南天門 · 雲海仙宮與楊戩終極試煉",
+      "bg_path": "res://assets/art/maps/map_heavenly_palace_bg.png",
+      "mask_path": "res://assets/art/maps/map_heavenly_palace_mask.png",
+      "bgm_id": "sanctum",
+      "default_spawn": [
+        320,
+        560
+      ],
+      "world_map_pos": [
+        1020,
+        460
+      ],
+      "recommended_level": 65,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_heaven_to_huaguo",
+          "name": "下界 ➔ 花果山",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_huaguo_mountain",
+          "target_spawn": [
+            1540,
+            560
+          ],
+          "color_hex": "#7bed9f"
+        },
+        {
+          "id": "portal_heaven_to_flaming",
+          "name": "仙門 ➔ 火焰山秘境",
+          "pos": [
+            1700,
+            560
+          ],
+          "target_map_id": "map_flaming_mountain",
+          "target_spawn": [
+            320,
+            560
+          ],
+          "color_hex": "#ff9e44"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_heaven_erlang",
+          "name": "南天門·二郎神楊戩幻影",
+          "art_id": "boss_crimson_guard",
+          "pos": [
+            1100,
+            470
+          ],
+          "face_left": true,
+          "service": "boss_challenge",
+          "boss_encounters": [
+            "enc_boss_erlang_shen"
+          ],
+          "greeting": "擅闖凌霄南天門者，須先過本君三尖兩刃刀與哮天犬之試煉！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_changshou_village",
+      "name": "長壽村",
+      "subtitle": "Lv.35 世外桃源 · 仙鶴桃花與長壽仙翁居所",
+      "bg_path": "res://assets/art/maps/map_changshou_village_bg.png",
+      "mask_path": "res://assets/art/maps/map_changshou_village_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        260,
+        120
+      ],
+      "recommended_level": 35,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_changshou_village_back",
+          "name": "南返 ➔ 長安主城",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_changan_city",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_changshou_village_next",
+          "name": "北出 ➔ 長壽郊外",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_changshou_outskirts",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_changshou_elder",
+          "name": "南極仙翁",
+          "art_id": "npc_pet_master",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "pet_cultivation",
+          "greeting": "長壽村靈氣充沛，常有高階召喚獸出沒於郊外與北俱蘆洲！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_zhuzi_kingdom",
+      "name": "朱紫國",
+      "subtitle": "Lv.50 西域綠洲皇城 · 金頂王宮與大漠市集",
+      "bg_path": "res://assets/art/maps/map_zhuzi_kingdom_bg.png",
+      "mask_path": "res://assets/art/maps/map_zhuzi_kingdom_mask.png",
+      "bgm_id": "flaming_mountain",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        180,
+        260
+      ],
+      "recommended_level": 50,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_zhuzi_kingdom_back",
+          "name": "東返 ➔ 大唐境外",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_datang_jingwai",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_zhuzi_kingdom_next",
+          "name": "西行 ➔ 寶象國",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_baoxiang_kingdom",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_zhuzi_king",
+          "name": "朱紫國王",
+          "art_id": "npc_li_shimin",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "hero_equip",
+          "greeting": "西域商旅雲集，若有良駒神兵，不妨在此精煉裝備！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_baoxiang_kingdom",
+      "name": "寶象國",
+      "subtitle": "Lv.55 絲路古國 · 巨象石雕與駝隊商港",
+      "bg_path": "res://assets/art/maps/map_baoxiang_kingdom_bg.png",
+      "mask_path": "res://assets/art/maps/map_baoxiang_kingdom_mask.png",
+      "bgm_id": "flaming_mountain",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        110,
+        320
+      ],
+      "recommended_level": 55,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_baoxiang_kingdom_back",
+          "name": "東返 ➔ 朱紫國",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_zhuzi_kingdom",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_baoxiang_kingdom_next",
+          "name": "北上 ➔ 西梁女國",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_xiliang_kingdom",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_baoxiang_king",
+          "name": "寶象國王",
+          "art_id": "npc_blacksmith",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "hero_equip",
+          "greeting": "絲路之上妖氛漸起，還請少俠備足藥品與攝妖香再啟程！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_xiliang_kingdom",
+      "name": "西梁女國",
+      "subtitle": "Lv.60 水鄉女兒國 · 荷塘連廊與子母神河",
+      "bg_path": "res://assets/art/maps/map_xiliang_kingdom_bg.png",
+      "mask_path": "res://assets/art/maps/map_xiliang_kingdom_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        120,
+        200
+      ],
+      "recommended_level": 60,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_xiliang_kingdom_back",
+          "name": "南返 ➔ 寶象國",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_baoxiang_kingdom",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_xiliang_kingdom_next",
+          "name": "西探 ➔ 麒麟山",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_qilin_mountain",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_xiliang_queen",
+          "name": "西梁女王",
+          "art_id": "npc_pet_master",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "pet_cultivation",
+          "greeting": "女兒國水清荷香，願這一方寧靜能為少俠洗去征塵。"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_donghai_bay",
+      "name": "東海灣",
+      "subtitle": "Lv.5 東海海濱 · 金沙沈船與海毛蟲棲息地",
+      "bg_path": "res://assets/art/maps/map_donghai_bay_bg.png",
+      "mask_path": "res://assets/art/maps/map_donghai_bay_mask.png",
+      "bgm_id": "dragon_palace",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        310,
+        410
+      ],
+      "recommended_level": 5,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_donghai_bay_back",
+          "name": "西返 ➔ 建鄴城",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_jianye_city",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_donghai_bay_next",
+          "name": "東渡 ➔ 傲來國",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_aolai_country",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_donghai_sailor",
+          "name": "東海老船夫",
+          "art_id": "npc_scout",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "東海灣暗雷頻發，記得備好攝妖香或在此歷練新手召喚獸！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    },
+    {
+      "id": "map_datang_guojing",
+      "name": "大唐國境",
+      "subtitle": "Lv.20 大唐邊陲 · 古道驛站與金山寺官道",
+      "bg_path": "res://assets/art/maps/map_datang_guojing_bg.png",
+      "mask_path": "res://assets/art/maps/map_datang_guojing_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        210,
+        330
+      ],
+      "recommended_level": 20,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_datang_guojing_back",
+          "name": "東返 ➔ 江南野外",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_changan_outskirts",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_datang_guojing_next",
+          "name": "西出 ➔ 大唐境外",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_datang_jingwai",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_guojing_guard",
+          "name": "國境驛丞",
+          "art_id": "npc_scout",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "西出大唐國境便是險惡的大唐境外與西域諸國，務必謹慎。"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    },
+    {
+      "id": "map_datang_jingwai",
+      "name": "大唐境外",
+      "subtitle": "Lv.35 紅岩峽谷 · 西行古道與五莊觀門戶",
+      "bg_path": "res://assets/art/maps/map_datang_jingwai_bg.png",
+      "mask_path": "res://assets/art/maps/map_datang_jingwai_mask.png",
+      "bgm_id": "flaming_mountain",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        160,
+        360
+      ],
+      "recommended_level": 35,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_datang_jingwai_back",
+          "name": "東返 ➔ 大唐國境",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_datang_guojing",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_datang_jingwai_next",
+          "name": "北登 ➔ 五莊觀",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_wuzhuang_guan",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_jingwai_monk",
+          "name": "西行行腳僧",
+          "art_id": "npc_scout",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "前方紅岩險道直通五莊觀與朱紫國，暗雷妖魔兇悍異常！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    },
+    {
+      "id": "map_changshou_outskirts",
+      "name": "長壽郊外",
+      "subtitle": "Lv.40 翠竹幽谷 · 山溪木橋與北俱門戶",
+      "bg_path": "res://assets/art/maps/map_changshou_outskirts_bg.png",
+      "mask_path": "res://assets/art/maps/map_changshou_outskirts_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        290,
+        160
+      ],
+      "recommended_level": 40,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_changshou_outskirts_back",
+          "name": "南返 ➔ 長壽村",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_changshou_village",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_changshou_outskirts_next",
+          "name": "北赴 ➔ 北俱蘆洲",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_beiju_luzhou",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_changshou_hunter",
+          "name": "郊外獵戶",
+          "art_id": "npc_scout",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "穿過這片竹林便會踏入終年積雪的北俱蘆洲，切記多帶金創藥！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    },
+    {
+      "id": "map_beiju_luzhou",
+      "name": "北俱蘆洲",
+      "subtitle": "Lv.65 極北冰原 · 藍晶雪域與龍吟遺址",
+      "bg_path": "res://assets/art/maps/map_beiju_luzhou_bg.png",
+      "mask_path": "res://assets/art/maps/map_beiju_luzhou_mask.png",
+      "bgm_id": "dragon_palace",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        350,
+        90
+      ],
+      "recommended_level": 65,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_beiju_luzhou_back",
+          "name": "南返 ➔ 長壽郊外",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_changshou_outskirts",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_beiju_luzhou_next",
+          "name": "御風 ➔ 天宮",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_heavenly_palace",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_beiju_hermit",
+          "name": "冰原隱士",
+          "art_id": "npc_scout",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "北俱蘆洲寒氣逼人，乃高階修煉者與神獸歷練的絕佳寶地。"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    },
+    {
+      "id": "map_qilin_mountain",
+      "name": "麒麟山",
+      "subtitle": "Lv.70 紅楓紫霧 · 麒麟石像與太歲魔域",
+      "bg_path": "res://assets/art/maps/map_qilin_mountain_bg.png",
+      "mask_path": "res://assets/art/maps/map_qilin_mountain_mask.png",
+      "bgm_id": "sanctum",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        80,
+        160
+      ],
+      "recommended_level": 70,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_qilin_mountain_back",
+          "name": "東返 ➔ 西梁女國",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_xiliang_kingdom",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_qilin_mountain_next",
+          "name": "西登 ➔ 小西天",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_xiaoxitian",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_qilin_watcher",
+          "name": "麒麟山守山人",
+          "art_id": "npc_scout",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "此山妖氣沖天，若無五級以上寶石與滿修切莫貿然深入！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    },
+    {
+      "id": "map_putuo_mountain",
+      "name": "普陀山",
+      "subtitle": "Lv.30 南海仙島 · 紫竹蓮池與觀音道場",
+      "bg_path": "res://assets/art/maps/map_putuo_mountain_bg.png",
+      "mask_path": "res://assets/art/maps/map_putuo_mountain_mask.png",
+      "bgm_id": "dragon_palace",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        420,
+        360
+      ],
+      "recommended_level": 30,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_putuo_mountain_back",
+          "name": "西返 ➔ 東海龍宮",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_dragon_palace",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_putuo_mountain_next",
+          "name": "北渡 ➔ 花果山",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_huaguo_mountain",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_putuo_disciple",
+          "name": "普陀青蓮仙子",
+          "art_id": "npc_pet_master",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "pet_cultivation",
+          "greeting": "南海普陀清淨莊嚴，願慈航甘露護佑少俠一路平安。"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_wuzhuang_guan",
+      "name": "五莊觀",
+      "subtitle": "Lv.45 萬壽仙觀 · 人參果樹與太極道壇",
+      "bg_path": "res://assets/art/maps/map_wuzhuang_guan_bg.png",
+      "mask_path": "res://assets/art/maps/map_wuzhuang_guan_mask.png",
+      "bgm_id": "changan",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        140,
+        290
+      ],
+      "recommended_level": 45,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_wuzhuang_guan_back",
+          "name": "南下 ➔ 大唐境外",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_datang_jingwai",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_wuzhuang_guan_next",
+          "name": "西行 ➔ 朱紫國",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_zhuzi_kingdom",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_wuzhuang_daoist",
+          "name": "五莊清風道童",
+          "art_id": "npc_blacksmith",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "hero_equip",
+          "greeting": "觀內人參果樹千年一熟，道友可在此休整並打造神兵。"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": false
+    },
+    {
+      "id": "map_xiaoxitian",
+      "name": "小西天",
+      "subtitle": "Lv.75 雲海佛境 · 鎏金寶塔與終極試煉",
+      "bg_path": "res://assets/art/maps/map_xiaoxitian_bg.png",
+      "mask_path": "res://assets/art/maps/map_xiaoxitian_mask.png",
+      "bgm_id": "sanctum",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        70,
+        90
+      ],
+      "recommended_level": 75,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_xiaoxitian_back",
+          "name": "東返 ➔ 麒麟山",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_qilin_mountain",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_xiaoxitian_next",
+          "name": "幽渡 ➔ 無名鬼城",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_wuming_guicheng",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_xiaoxitian_monk",
+          "name": "小西天金剛護法",
+          "art_id": "npc_li_shimin",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "小西天乃持國巡守與大力金剛出沒之聖境，唯強者可立足！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    },
+    {
+      "id": "map_wuming_guicheng",
+      "name": "無名鬼城",
+      "subtitle": "Lv.80 幽冥絕域 · 鬼火殘垣與終極暗雷",
+      "bg_path": "res://assets/art/maps/map_wuming_guicheng_bg.png",
+      "mask_path": "res://assets/art/maps/map_wuming_guicheng_mask.png",
+      "bgm_id": "sanctum",
+      "default_spawn": [
+        340,
+        560
+      ],
+      "world_map_pos": [
+        430,
+        150
+      ],
+      "recommended_level": 80,
+      "props": [],
+      "portals": [
+        {
+          "id": "portal_map_wuming_guicheng_back",
+          "name": "南返 ➔ 陰曹地府",
+          "pos": [
+            220,
+            560
+          ],
+          "target_map_id": "map_underworld",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#f0c975"
+        },
+        {
+          "id": "portal_map_wuming_guicheng_next",
+          "name": "西渡 ➔ 小西天",
+          "pos": [
+            1680,
+            560
+          ],
+          "target_map_id": "map_xiaoxitian",
+          "target_spawn": [
+            360,
+            560
+          ],
+          "color_hex": "#48e5ff"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "npc_guicheng_warden",
+          "name": "鬼城引魂使",
+          "art_id": "npc_scout",
+          "pos": [
+            1020,
+            480
+          ],
+          "face_left": true,
+          "service": "none",
+          "greeting": "無名鬼城乃三界最深處的幽冥禁地，唯有極致陣容方能生還！"
+        }
+      ],
+      "patrols": [],
+      "world_size": [
+        1920,
+        1080
+      ],
+      "random_encounter_enabled": true
+    }
+  ]
+}

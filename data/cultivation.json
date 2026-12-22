@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "max_level": 10,
+    "base_gold_cost": 400,
+    "gold_cost_step": 350
+  },
+  "tracks": [
+    {
+      "id": "atk_cult",
+      "name": "攻法修煉",
+      "description": "每級使全隊對敵方造成的物理與法術傷害結果 +2%（滿級 +20%）。",
+      "effect_key": "dmg_out_pct",
+      "value_per_level": 0.02
+    },
+    {
+      "id": "def_cult",
+      "name": "物防修煉",
+      "description": "每級使全隊受到的物理傷害結果 -2%（滿級 -20%）。",
+      "effect_key": "phys_taken_pct",
+      "value_per_level": -0.02
+    },
+    {
+      "id": "mdef_cult",
+      "name": "法防修煉",
+      "description": "每級使全隊受到的法術傷害結果 -2%（滿級 -20%）。",
+      "effect_key": "magic_taken_pct",
+      "value_per_level": -0.02
+    },
+    {
+      "id": "seal_cult",
+      "name": "抗封修煉",
+      "description": "每級使全隊封印命中 +1.5、封印抗性 +2（滿級 +15 / +20）。",
+      "effect_key": "seal_pair",
+      "seal_hit_per_level": 1.5,
+      "seal_resist_per_level": 2.0
+    }
+  ]
+}

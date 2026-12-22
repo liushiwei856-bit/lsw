@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "achievements": [
+    {
+      "id": "ach_tower_10",
+      "title": "雁塔登頂者",
+      "description": "通關大雁塔第 10 層，解鎖無盡試煉。",
+      "condition_type": "tower_floor",
+      "target_value": 10,
+      "perm_bonus": {
+        "max_hp_pct": 0.03
+      }
+    },
+    {
+      "id": "ach_chests_all",
+      "title": "九州尋寶大師",
+      "description": "開啟全部 6 張 2.5D 大世界地圖的秘寶寶箱。",
+      "condition_type": "chests_opened",
+      "target_value": 6,
+      "perm_bonus": {
+        "speed_flat": 6
+      }
+    },
+    {
+      "id": "ach_dungeon_clear",
+      "title": "三界除魔先鋒",
+      "description": "通關任意 1 座多波次連戰劇情副本。",
+      "condition_type": "dungeons_cleared",
+      "target_value": 1,
+      "perm_bonus": {
+        "patk_pct": 0.03,
+        "matk_pct": 0.03
+      }
+    },
+    {
+      "id": "ach_stars_6",
+      "title": "地煞星克星",
+      "description": "擊敗至少 6 位十二地煞星君。",
+      "condition_type": "stars_cleared",
+      "target_value": 6,
+      "perm_bonus": {
+        "crit_flat": 0.02
+      }
+    },
+    {
+      "id": "ach_stars_12",
+      "title": "十二地煞至尊",
+      "description": "全通全部 12 位地煞星君，成就三界無雙威名。",
+      "condition_type": "stars_cleared",
+      "target_value": 12,
+      "perm_bonus": {
+        "max_hp_pct": 0.05,
+        "patk_pct": 0.04,
+        "matk_pct": 0.04,
+        "crit_flat": 0.03
+      }
+    },
+    {
+      "id": "ach_cult_20",
+      "title": "道法圓融",
+      "description": "四項門派修煉總等級達到 20 級。",
+      "condition_type": "cultivation_total",
+      "target_value": 20,
+      "perm_bonus": {
+        "pdef_pct": 0.03,
+        "mdef_pct": 0.03
+      }
+    }
+  ]
+}

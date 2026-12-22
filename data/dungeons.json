@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "story_dungeons": [
+    {
+      "id": "dung_wuzhuang",
+      "name": "五莊觀·人參果劫（3波連戰）",
+      "recommended_level": 35,
+      "description": "經典 3 波連戰劇情副本：戰間不自動回滿氣血與法力，考驗藥品補給與特技續航。",
+      "waves": [
+        {
+          "wave": 1,
+          "name": "第一波·山門妖道",
+          "formation_id": "form_heaven",
+          "enemy_ids": [
+            "enemy_bandit_chief",
+            "enemy_fox_mage",
+            "enemy_shaman",
+            "enemy_wolf",
+            "enemy_guard"
+          ],
+          "hp_scale": 0.95,
+          "atk_scale": 0.95,
+          "def_scale": 0.95,
+          "spd_scale": 0.98,
+          "boss_control_immune": false,
+          "boss_control_diminishing": 0.0
+        },
+        {
+          "wave": 2,
+          "name": "第二波·清風明月陣",
+          "formation_id": "form_dragon",
+          "enemy_ids": [
+            "boss_crimson_guard",
+            "boss_spirit_weaver",
+            "enemy_fox_mage",
+            "enemy_wolf",
+            "enemy_guard"
+          ],
+          "hp_scale": 1.15,
+          "atk_scale": 1.1,
+          "def_scale": 1.05,
+          "spd_scale": 1.02,
+          "boss_control_immune": false,
+          "boss_control_diminishing": 0.25
+        },
+        {
+          "wave": 3,
+          "name": "第三波·鎮元道魔幻影",
+          "formation_id": "form_earth",
+          "enemy_ids": [
+            "boss_nether_lord",
+            "boss_crimson_guard",
+            "boss_spirit_weaver",
+            "enemy_fox_mage",
+            "enemy_guard"
+          ],
+          "hp_scale": 1.4,
+          "atk_scale": 1.22,
+          "def_scale": 1.12,
+          "spd_scale": 1.06,
+          "boss_control_immune": true,
+          "boss_control_diminishing": 0.35
+        }
+      ],
+      "clear_rewards": {
+        "exp": 1600,
+        "gold": 2600,
+        "items": {
+          "item_gem_pouch": 3,
+          "item_craft_iron": 5,
+          "item_pet_dew": 4
+        }
+      }
+    },
+    {
+      "id": "dung_baigudong",
+      "name": "白骨洞·三打白骨精（3波連戰）",
+      "recommended_level": 50,
+      "description": "高難度 3 波連戰劇情副本：敵方擅長高速封印與劇毒壓血，推薦攜帶晶清訣與羅漢金鐘。",
+      "waves": [
+        {
+          "wave": 1,
+          "name": "第一波·白骨前哨",
+          "formation_id": "form_bird",
+          "enemy_ids": [
+            "boss_crimson_guard",
+            "enemy_fox_mage",
+            "enemy_shaman",
+            "enemy_wolf",
+            "enemy_guard"
+          ],
+          "hp_scale": 1.25,
+          "atk_scale": 1.15,
+          "def_scale": 1.1,
+          "spd_scale": 1.05,
+          "boss_control_immune": false,
+          "boss_control_diminishing": 0.2
+        },
+        {
+          "wave": 2,
+          "name": "第二波·幽魂迷陣",
+          "formation_id": "form_dragon",
+          "enemy_ids": [
+            "boss_spirit_weaver",
+            "boss_spirit_weaver",
+            "boss_crimson_guard",
+            "enemy_fox_mage",
+            "enemy_guard"
+          ],
+          "hp_scale": 1.48,
+          "atk_scale": 1.28,
+          "def_scale": 1.18,
+          "spd_scale": 1.1,
+          "boss_control_immune": false,
+          "boss_control_diminishing": 0.3
+        },
+        {
+          "wave": 3,
+          "name": "第三波·白骨夫人本尊",
+          "formation_id": "form_heaven",
+          "enemy_ids": [
+            "boss_nether_lord",
+            "boss_crimson_guard",
+            "boss_crimson_guard",
+            "boss_spirit_weaver",
+            "enemy_fox_mage"
+          ],
+          "hp_scale": 1.85,
+          "atk_scale": 1.42,
+          "def_scale": 1.26,
+          "spd_scale": 1.14,
+          "boss_control_immune": true,
+          "boss_control_diminishing": 0.45
+        }
+      ],
+      "clear_rewards": {
+        "exp": 2800,
+        "gold": 4800,
+        "items": {
+          "item_gem_pouch": 5,
+          "item_craft_iron": 8,
+          "book_high_crit": 1
+        }
+      }
+    }
+  ],
+  "earthly_stars": [
+    {
+      "id": "star_01",
+      "tier": 1,
+      "name": "一星·地魁星",
+      "formation_id": "form_heaven",
+      "recommended_level": 35,
+      "hp_scale": 1.1,
+      "atk_scale": 1.05,
+      "def_scale": 1.02,
+      "spd_scale": 1.02,
+      "immune": false,
+      "first_clear_gold": 1000,
+      "reward_item": "item_gem_pouch",
+      "reward_qty": 2
+    },
+    {
+      "id": "star_02",
+      "tier": 2,
+      "name": "二星·地煞星",
+      "formation_id": "form_bird",
+      "recommended_level": 38,
+      "hp_scale": 1.2,
+      "atk_scale": 1.1,
+      "def_scale": 1.05,
+      "spd_scale": 1.04,
+      "immune": false,
+      "first_clear_gold": 1200,
+      "reward_item": "item_craft_iron",
+      "reward_qty": 3
+    },
+    {
+      "id": "star_03",
+      "tier": 3,
+      "name": "三星·地勇星",
+      "formation_id": "form_dragon",
+      "recommended_level": 41,
+      "hp_scale": 1.32,
+      "atk_scale": 1.15,
+      "def_scale": 1.08,
+      "spd_scale": 1.06,
+      "immune": false,
+      "first_clear_gold": 1500,
+      "reward_item": "item_pet_dew",
+      "reward_qty": 3
+    },
+    {
+      "id": "star_04",
+      "tier": 4,
+      "name": "四星·地傑星",
+      "formation_id": "form_earth",
+      "recommended_level": 44,
+      "hp_scale": 1.45,
+      "atk_scale": 1.2,
+      "def_scale": 1.12,
+      "spd_scale": 1.08,
+      "immune": false,
+      "first_clear_gold": 1800,
+      "reward_item": "item_gem_pouch",
+      "reward_qty": 3
+    },
+    {
+      "id": "star_05",
+      "tier": 5,
+      "name": "五星·地雄星",
+      "formation_id": "form_heaven",
+      "recommended_level": 47,
+      "hp_scale": 1.58,
+      "atk_scale": 1.26,
+      "def_scale": 1.16,
+      "spd_scale": 1.1,
+      "immune": false,
+      "first_clear_gold": 2100,
+      "reward_item": "book_high_crit",
+      "reward_qty": 1
+    },
+    {
+      "id": "star_06",
+      "tier": 6,
+      "name": "六星·地威星",
+      "formation_id": "form_bird",
+      "recommended_level": 50,
+      "hp_scale": 1.72,
+      "atk_scale": 1.32,
+      "def_scale": 1.2,
+      "spd_scale": 1.12,
+      "immune": true,
+      "first_clear_gold": 2500,
+      "reward_item": "item_gem_pouch",
+      "reward_qty": 4
+    },
+    {
+      "id": "star_07",
+      "tier": 7,
+      "name": "七星·地英星",
+      "formation_id": "form_dragon",
+      "recommended_level": 54,
+      "hp_scale": 1.88,
+      "atk_scale": 1.38,
+      "def_scale": 1.24,
+      "spd_scale": 1.14,
+      "immune": true,
+      "first_clear_gold": 2900,
+      "reward_item": "book_high_magic",
+      "reward_qty": 1
+    },
+    {
+      "id": "star_08",
+      "tier": 8,
+      "name": "八星·地奇星",
+      "formation_id": "form_earth",
+      "recommended_level": 58,
+      "hp_scale": 2.04,
+      "atk_scale": 1.44,
+      "def_scale": 1.28,
+      "spd_scale": 1.16,
+      "immune": true,
+      "first_clear_gold": 3400,
+      "reward_item": "item_craft_iron",
+      "reward_qty": 6
+    },
+    {
+      "id": "star_09",
+      "tier": 9,
+      "name": "九星·地猛星",
+      "formation_id": "form_heaven",
+      "recommended_level": 62,
+      "hp_scale": 2.22,
+      "atk_scale": 1.5,
+      "def_scale": 1.32,
+      "spd_scale": 1.18,
+      "immune": true,
+      "first_clear_gold": 4000,
+      "reward_item": "book_high_vanguard",
+      "reward_qty": 1
+    },
+    {
+      "id": "star_10",
+      "tier": 10,
+      "name": "十星·地文星",
+      "formation_id": "form_bird",
+      "recommended_level": 66,
+      "hp_scale": 2.4,
+      "atk_scale": 1.56,
+      "def_scale": 1.36,
+      "spd_scale": 1.2,
+      "immune": true,
+      "first_clear_gold": 4600,
+      "reward_item": "item_gem_pouch",
+      "reward_qty": 6
+    },
+    {
+      "id": "star_11",
+      "tier": 11,
+      "name": "十一星·地正星",
+      "formation_id": "form_dragon",
+      "recommended_level": 70,
+      "hp_scale": 2.6,
+      "atk_scale": 1.62,
+      "def_scale": 1.4,
+      "spd_scale": 1.22,
+      "immune": true,
+      "first_clear_gold": 5300,
+      "reward_item": "book_high_swift",
+      "reward_qty": 1
+    },
+    {
+      "id": "star_12",
+      "tier": 12,
+      "name": "十二星·地辟星（星君之首）",
+      "formation_id": "form_earth",
+      "recommended_level": 75,
+      "hp_scale": 2.85,
+      "atk_scale": 1.7,
+      "def_scale": 1.45,
+      "spd_scale": 1.25,
+      "immune": true,
+      "first_clear_gold": 6500,
+      "reward_item": "book_high_fortitude",
+      "reward_qty": 2
+    }
+  ]
+}

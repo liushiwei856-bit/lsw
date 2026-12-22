@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "max_gem_level": 7,
+    "lv1_shop_price_gold": 240,
+    "synth_fee_per_target_level": 60,
+    "tier_max_gem_level": {
+      "30": 3,
+      "50": 5,
+      "70": 7
+    }
+  },
+  "gems": [
+    {
+      "id": "gem_ruby",
+      "name": "紅瑪瑙",
+      "color_hex": "#e06c75",
+      "description": "每級提供 物理攻擊 +10，可鑲嵌於【武器 / 頭盔】。",
+      "allowed_slots": [
+        "weapon",
+        "helmet"
+      ],
+      "stat_per_level": {
+        "patk": 10
+      }
+    },
+    {
+      "id": "gem_sarira",
+      "name": "舍利子",
+      "color_hex": "#61afef",
+      "description": "每級提供 法術攻擊 +10、法術防禦 +4，可鑲嵌於【項鍊 / 衣甲】。",
+      "allowed_slots": [
+        "necklace",
+        "armor"
+      ],
+      "stat_per_level": {
+        "matk": 10,
+        "mdef": 4
+      }
+    },
+    {
+      "id": "gem_moonstone",
+      "name": "月亮石",
+      "color_hex": "#c8d6e5",
+      "description": "每級提供 物理防禦 +14，可鑲嵌於【頭盔 / 衣甲】。",
+      "allowed_slots": [
+        "helmet",
+        "armor"
+      ],
+      "stat_per_level": {
+        "pdef": 14
+      }
+    },
+    {
+      "id": "gem_onyx",
+      "name": "黑寶石",
+      "color_hex": "#a970ff",
+      "description": "每級提供 速度 +8，可鑲嵌於【鞋子 / 腰帶】。",
+      "allowed_slots": [
+        "boots",
+        "belt"
+      ],
+      "stat_per_level": {
+        "speed": 8
+      }
+    },
+    {
+      "id": "gem_sunstone",
+      "name": "光芒石",
+      "color_hex": "#f0c975",
+      "description": "每級提供 氣血上限 +55，可鑲嵌於【腰帶 / 衣甲】。",
+      "allowed_slots": [
+        "belt",
+        "armor"
+      ],
+      "stat_per_level": {
+        "max_hp": 55
+      }
+    }
+  ]
+}

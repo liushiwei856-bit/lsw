@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "tower_name": "長安·大雁塔試煉",
+  "normal_floor_cap": 10,
+  "boss_interval": 5,
+  "formation_cycle": [
+    "form_heaven",
+    "form_bird",
+    "form_dragon",
+    "form_earth"
+  ],
+  "rosters": {
+    "normal_a": [
+      "enemy_bandit_chief",
+      "enemy_fox_mage",
+      "enemy_shaman",
+      "enemy_wolf",
+      "enemy_guard"
+    ],
+    "normal_b": [
+      "boss_crimson_guard",
+      "enemy_fox_mage",
+      "enemy_shaman",
+      "enemy_wolf",
+      "enemy_guard"
+    ],
+    "normal_c": [
+      "boss_crimson_guard",
+      "boss_spirit_weaver",
+      "enemy_fox_mage",
+      "enemy_wolf",
+      "enemy_guard"
+    ],
+    "boss_mid": [
+      "boss_nether_lord",
+      "boss_crimson_guard",
+      "boss_spirit_weaver",
+      "enemy_wolf",
+      "enemy_guard"
+    ],
+    "boss_endless": [
+      "boss_nether_lord",
+      "boss_crimson_guard",
+      "boss_crimson_guard",
+      "boss_spirit_weaver",
+      "enemy_fox_mage"
+    ]
+  },
+  "named_floors": {
+    "1": "一層·塔門守衛",
+    "2": "二層·疾風妖群",
+    "3": "三層·幻狐法陣",
+    "4": "四層·玄甲重衛",
+    "5": "五層·鎮塔妖將（首領）",
+    "6": "六層·赤煞先鋒",
+    "7": "七層·幽魂咒陣",
+    "8": "八層·雷火雙修",
+    "9": "九層·九幽近衛",
+    "10": "十層·塔頂妖尊（鎮塔首領）"
+  },
+  "milestones": [
+    {
+      "floor": 3,
+      "title": "初登雁塔（通關第 3 層）",
+      "gold": 800,
+      "items": [
+        {
+          "item_id": "item_craft_iron",
+          "qty": 3
+        },
+        {
+          "item_id": "item_pet_dew",
+          "qty": 3
+        }
+      ]
+    },
+    {
+      "floor": 5,
+      "title": "伏魔鎮塔（通關第 5 層首領）",
+      "gold": 1500,
+      "items": [
+        {
+          "item_id": "book_high_crit",
+          "qty": 1
+        },
+        {
+          "item_id": "item_craft_iron",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "floor": 10,
+      "title": "登頂大雁塔（解鎖無盡試煉）",
+      "gold": 3200,
+      "items": [
+        {
+          "item_id": "book_high_vanguard",
+          "qty": 1
+        },
+        {
+          "item_id": "item_pet_dew",
+          "qty": 6
+        },
+        {
+          "item_id": "item_craft_iron",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "floor": 15,
+      "title": "無盡破界（通關無盡第 15 層）",
+      "gold": 5000,
+      "items": [
+        {
+          "item_id": "book_high_magic",
+          "qty": 1
+        },
+        {
+          "item_id": "book_high_swift",
+          "qty": 1
+        },
+        {
+          "item_id": "item_craft_iron",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "floor": 20,
+      "title": "九天武聖（通關無盡第 20 層）",
+      "gold": 8000,
+      "items": [
+        {
+          "item_id": "book_high_fortitude",
+          "qty": 2
+        },
+        {
+          "item_id": "item_pet_dew",
+          "qty": 10
+        },
+        {
+          "item_id": "item_craft_iron",
+          "qty": 10
+        }
+      ]
+    }
+  ],
+  "sweep_rewards_per_floor": {
+    "exp": 95,
+    "gold": 110,
+    "iron_per_3_floors": 1,
+    "dew_per_3_floors": 1
+  }
+}
